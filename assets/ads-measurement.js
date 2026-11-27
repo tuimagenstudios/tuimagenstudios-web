@@ -79,7 +79,7 @@
     panel.setAttribute('aria-label', 'Preferencias de medición publicitaria');
     panel.hidden = choice === 'granted' || choice === 'denied';
     var text = document.createElement('p');
-    text.textContent = '¿Nos permitís medir con Google Ads si nuestros anuncios generan clics a WhatsApp? Se usan cookies de medición, sin personalización de anuncios ni envío del mensaje que escribas. Podés rechazar o cambiar tu elección cuando quieras. Esta elección solo controla Google Ads; no modifica Clarity, la herramienta de análisis ya presente en el sitio.';
+    text.textContent = '¿Nos permitís medir la web? Usamos Microsoft Clarity para ver cómo se navega (con los formularios ocultos) y Google Ads para saber si los anuncios generan clics a WhatsApp, sin personalizar anuncios ni enviar lo que escribas. Ambos usan cookies y solo se activan si aceptás. Podés cambiar tu elección cuando quieras desde «Configurar cookies» al pie. Más detalle en /privacidad.html';
     panel.appendChild(text);
     var settings = document.createElement('button');
     settings.type = 'button';
@@ -93,6 +93,7 @@
       try { window.localStorage.setItem(preferenceKey, value); } catch (_) {}
       if (loaded) window.gtag('consent', 'update', consentState(value === 'granted'));
       else loadGoogle();
+      try { window.dispatchEvent(new CustomEvent('ti-consent', { detail: value })); } catch (_) {}
       panel.hidden = true;
       settings.setAttribute('aria-expanded', 'false');
       settings.focus();

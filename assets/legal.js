@@ -2,7 +2,7 @@
    Clarity solo se carga si la persona acepta. La elección se guarda en el navegador. */
 (function () {
   "use strict";
-  var KEY = "ti_cookies_v1";
+  var KEY = "tuimagen-ads-consent-v1"; /* misma elección que el aviso de medición (ads-measurement.js) */
   var CLARITY_ID = "wqgq0f1nj1";
 
   function leer() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -38,14 +38,13 @@
     d.id = "ti-cookies"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Aviso de cookies");
     d.innerHTML = '<p>Usamos <strong>Microsoft Clarity</strong> para ver cómo se usa la web y mejorarla. Usa cookies y solo se activa si aceptás. <a href="/privacidad.html">Más información</a></p>' +
       '<div class="b"><button type="button" class="no">Rechazar</button><button type="button" class="si">Aceptar</button></div>';
-    d.querySelector(".si").addEventListener("click", function () { guardar("si"); d.remove(); cargarClarity(); });
+    d.querySelector(".si").addEventListener("click", function () { guardar("granted"); d.remove(); cargarClarity(); });
     d.querySelector(".no").addEventListener("click", function () {
-      var antes = leer(); guardar("no"); d.remove();
-      if (antes === "si") location.reload();
+      var antes = leer(); guardar("denied"); d.remove();
+      if (antes === "granted") location.reload();
     });
     document.body.appendChild(d);
   }
-  window.tiConfigurarCookies = mostrarAviso;
 
   function lineaLegal() {
     if (document.querySelector(".ti-legal")) return;
@@ -57,15 +56,27 @@
       '<a href="mailto:tuimagenstudio@gmail.com">tuimagenstudio@gmail.com</a><br>' +
       '<a href="/terminos.html">Términos y condiciones</a>·<a href="/privacidad.html">Privacidad</a>·' +
       '<a href="/reembolsos.html">Botón de arrepentimiento</a>·<button type="button">Configurar cookies</button>';
-    s.querySelector("button").addEventListener("click", mostrarAviso);
+    s.querySelector("button").addEventListener("click", function () { window.tiConfigurarCookies(); });
     pie.appendChild(s);
   }
+
+  function abrirPreferencias() {
+    var boton = document.querySelector(".ads-consent-settings");
+    var panel = document.getElementById("ads-measurement-preferences");
+    if (boton && panel) { if (panel.hidden) boton.click(); panel.scrollIntoView({ block: "nearest" }); }
+    else mostrarAviso();
+  }
+  window.tiConfigurarCookies = abrirPreferencias;
 
   function iniciar() {
     lineaLegal();
     var v = leer();
-    if (v === "si") cargarClarity();
-    else if (v !== "no") mostrarAviso();
+    if (v === "granted") cargarClarity();
+    else if (v !== "denied" && !document.querySelector("script[src*='ads-measurement.js']")) mostrarAviso();
+    window.addEventListener("ti-consent", function (e) {
+      if (e.detail === "granted") cargarClarity();
+      else if (window.clarity && window.clarity.cargado) location.reload();
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
