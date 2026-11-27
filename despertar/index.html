@@ -5,14 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow" />
 
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "wqgq0f1nj1");
-  </script>
-
   <title>Despertar Digital | Tuimagen Studios</title>
   <meta name="description" content="Despertar Digital es una guía gratuita en 3 actos para emprendedoras hispanas que quieren salir del modo invisible y empezar a mostrarse con claridad." />
   <link rel="canonical" href="https://tuimagenstudios.com/despertar/" />
@@ -1321,7 +1313,7 @@
 
         <div class="form-shell reveal">
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-          <form id="leadForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <form id="leadForm" data-clarity-mask="true" action="https://api.web3forms.com/submit" method="POST" novalidate>
             <input type="hidden" name="access_key" id="accessKey" value="c9d5e6e0-323a-401f-a7a8-bf7d781095b2" />
             <input type="hidden" name="subject" id="emailSubject" value="🌌 Nuevo lead Despertar Digital" />
             <input type="hidden" name="from_name" value="Sistema Despertar Digital" />
@@ -1357,6 +1349,9 @@
               <input id="consent" name="Consentimiento" type="checkbox" value="Acepto recibir el paquete y emails ocasionales de Tuimagen Studios" required />
               <span>Acepto recibir el paquete + emails ocasionales de Tuimagen Studios</span>
             </label>
+
+            <label class="legal-check" style="display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.45;margin:6px 0"><input type="checkbox" name="Acepta terminos" value="v2026-11-27" required style="width:20px;height:20px;flex:0 0 20px;margin-top:2px"><span>Acepto los <a href="/terminos.html" target="_blank" rel="noopener">Términos y condiciones</a></span></label>
+            <label class="legal-check" style="display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.45;margin:6px 0"><input type="checkbox" name="Acepta privacidad" value="v2026-11-27" required style="width:20px;height:20px;flex:0 0 20px;margin-top:2px"><span>Acepto la <a href="/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></span></label>
 
             <button class="btn btn-primary" id="submitButton" type="submit">DESCARGAR PAQUETE GRATIS</button>
             <p class="microcopy">Sin spam. Sin cobros ocultos. Podés desuscribirte cuando quieras.</p>
@@ -1580,7 +1575,7 @@
         .replace(/'/g, "&#039;");
     }
 
-    function buildNotificationBody({ name, email, startingPoint, whatsapp, consent }) {
+    function buildNotificationBody({ name, email, startingPoint, whatsapp, consent, aceptaTerminos, aceptaPrivacidad }) {
       const timestamp = new Date().toLocaleString("es-AR", {
         dateStyle: "short",
         timeStyle: "short"
@@ -1598,6 +1593,8 @@
         `WhatsApp: ${whatsapp || "No dejó"}`,
         `Fecha: ${timestamp}`,
         `Consentimiento: ${consent ? "Sí" : "No"}`,
+        `Aceptó Términos: ${aceptaTerminos || "No"} · Aceptó Privacidad: ${aceptaPrivacidad || "No"}`,
+        `Registro de aceptación: ${new Date().toISOString()} desde ${location.href}`,
         "",
         "Próximo paso:",
         "Preparar el Acto 1 manualmente en 24-48 horas.",
@@ -1648,7 +1645,10 @@
       const whatsapp = cleanText(formData.get("WhatsApp"), 32);
       const consent = formData.get("Consentimiento");
 
-      if (!name || !email || !startingPoint || !consent) {
+      const aceptaTerminos = formData.get("Acepta terminos");
+      const aceptaPrivacidad = formData.get("Acepta privacidad");
+
+      if (!name || !email || !startingPoint || !consent || !aceptaTerminos || !aceptaPrivacidad) {
         leadForm.reportValidity();
         if (!startingPoint) {
           document.getElementById("businessUrl").setCustomValidity("Ingresá una web, red social o escribí 'todavía no tengo'. No uses email en este campo.");
@@ -1677,7 +1677,7 @@
       }
 
       emailSubject.value = `🌌 Nuevo lead Despertar Digital — ${name}`;
-      notificationMessage.value = buildNotificationBody({ name, email, startingPoint, whatsapp, consent });
+      notificationMessage.value = buildNotificationBody({ name, email, startingPoint, whatsapp, consent, aceptaTerminos, aceptaPrivacidad });
 
       submitButton.disabled = true;
       submitButton.textContent = "ENVIANDO...";
@@ -1714,5 +1714,6 @@
       }
     });
   </script>
+<script src="/assets/legal.js" defer></script>
 </body>
 </html>

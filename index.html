@@ -5,14 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow" />
 
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "wqgq0f1nj1");
-  </script>
-
   <title>Tuimagenstudio | Google Ads, diseño e IA para negocios</title>
   <meta name="description" content="Tuimagenstudios crea campañas de Google Ads, contenido, automatizaciones y experiencias digitales con diseño, marketing e inteligencia artificial." />
   <link rel="canonical" href="https://tuimagenstudios.com/" />
@@ -487,7 +479,7 @@
           <p>Contanos qué querés construir y abrimos la conversación por WhatsApp o en el chat web, con el mensaje listo. Sin backend, sin guardar datos desde esta web.</p>
         </div>
 
-        <form class="contact-form reveal" id="contactForm">
+        <form class="contact-form reveal" id="contactForm" data-clarity-mask="true">
           <label>
             <span>Nombre</span>
             <input type="text" name="name" required placeholder="Tu nombre" autocomplete="name" />
@@ -507,6 +499,8 @@
             <span>Mensaje</span>
             <textarea name="message" rows="5" required placeholder="Contanos qué necesitás..."></textarea>
           </label>
+          <label class="legal-check" style="display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.45;margin:6px 0"><input type="checkbox" name="aceptaTerminos" value="v2026-11-27" required style="width:20px;height:20px;flex:0 0 20px;margin-top:2px"><span>Acepto los <a href="/terminos.html" target="_blank" rel="noopener">Términos y condiciones</a></span></label>
+          <label class="legal-check" style="display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.45;margin:6px 0"><input type="checkbox" name="aceptaPrivacidad" value="v2026-11-27" required style="width:20px;height:20px;flex:0 0 20px;margin-top:2px"><span>Acepto la <a href="/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></span></label>
           <button class="btn btn-primary btn-full" id="formBtn" type="submit">Enviar mensaje</button>
           <p class="form-note" id="formSuccess">Vas a poder elegir WhatsApp o el chat web, con tu mensaje listo.</p>
           <p class="form-note form-note-error" id="formError">No pudimos abrir el chat. Intentá nuevamente en unos segundos.</p>
@@ -530,5 +524,6 @@
 
   <script type="module" src="./site.js"></script>
   <script type="module" src="./home-3d.js"></script>
+<script src="/assets/legal.js" defer></script>
 </body>
 </html>

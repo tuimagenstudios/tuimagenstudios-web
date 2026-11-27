@@ -162,11 +162,17 @@ contactForm?.addEventListener('submit', (event) => {
     return
   }
 
+  if (!data.get('aceptaTerminos') || !data.get('aceptaPrivacidad')) {
+    contactForm.reportValidity()
+    return
+  }
+
   const whatsappMessage = [
     'Hola TUIMAGENSTUDIOS, quiero consultar por un proyecto.',
     `Nombre: ${name}`,
     `Tipo de proyecto: ${projectType}`,
-    `Mensaje: ${message}`
+    `Mensaje: ${message}`,
+    `Acepté Términos (${data.get('aceptaTerminos')}) y Privacidad (${data.get('aceptaPrivacidad')}) el ${new Date().toLocaleString('es-AR')}`
   ].join('\n')
 
   if (!TUIMAGEN_WHATSAPP_NUMBER) {

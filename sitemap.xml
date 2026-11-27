@@ -54,4 +54,16 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://tuimagenstudios.com/terminos.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://tuimagenstudios.com/privacidad.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://tuimagenstudios.com/reembolsos.html</loc>
+    <priority>0.3</priority>
+  </url>
 </urlset>
