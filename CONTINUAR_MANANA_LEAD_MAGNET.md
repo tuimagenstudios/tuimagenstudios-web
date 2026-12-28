@@ -158,7 +158,7 @@ POST publico de prueba:
 ```powershell
 $body = @{
   url='https://tuimagenstudios.com'
-  instagram='@tuimagen_studio'
+  instagram='@tuimagen_studios'
   email='tuimagenstudio@gmail.com'
   frecuencia='esporadica'
   estrategia='improvisado'
