@@ -67,12 +67,24 @@ test('pages with analytics initialize local consent before other scripts and per
     const html = readFileSync(path.join(output, file), 'utf8');
     if (file.split(path.sep)[0] === 'TU-IA') {
       const policy = policyFrom(html);
-      for (const directive of ['default-src', 'connect-src', 'frame-src', 'form-action', 'object-src', 'base-uri']) {
+      for (const directive of ['default-src', 'frame-src', 'form-action', 'object-src', 'base-uri']) {
         assert.ok(policy.split('; ').includes(directive + " 'none'"), file);
       }
       assert.doesNotMatch(html, /ads-measurement|<iframe|<form|<base\b/i);
-      assert.ok(policy.split('; ').includes("script-src 'none'"));
-      assert.doesNotMatch(html, /<script/i);
+      if (path.basename(file) === 'acceso.html') {
+        const js = readFileSync(path.join(output, 'TU-IA/acceso.js'));
+        const hash = 'sha256-' + crypto.createHash('sha256').update(js).digest('base64');
+        assert.equal(policy.match(/connect-src ([^;]+)/)[1], 'https://uavrubrbrvdpcciwktzu.supabase.co');
+        assert.ok(policy.includes("script-src '" + hash + "'"));
+        assert.ok(html.includes('integrity="' + hash + '"'));
+        assert.equal((html.match(/<script/gi) || []).length, 1);
+        assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
+        assert.doesNotMatch(js.toString(), /sb_secret_|Un corte a tu ritmo|function illustration\(/);
+      } else {
+        assert.ok(policy.split('; ').includes("connect-src 'none'"));
+        assert.ok(policy.split('; ').includes("script-src 'none'"));
+        assert.doesNotMatch(html, /<script/i);
+      }
       assert.ok(html.indexOf('Content-Security-Policy') < html.indexOf('<link'));
       continue;
     }
