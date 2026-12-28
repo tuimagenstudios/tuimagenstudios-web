@@ -71,17 +71,8 @@ test('pages with analytics initialize local consent before other scripts and per
         assert.ok(policy.split('; ').includes(directive + " 'none'"), file);
       }
       assert.doesNotMatch(html, /ads-measurement|<iframe|<form|<base\b/i);
-      if (path.basename(file) === 'pro.html') {
-        const js = readFileSync(path.join(output, 'TU-IA/pro.js'));
-        const hash = 'sha256-' + crypto.createHash('sha256').update(js).digest('base64');
-        assert.ok(policy.split('; ').includes("script-src '" + hash + "'"));
-        assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
-        assert.equal((html.match(/<script/gi) || []).length, 1);
-        assert.ok(html.includes('<script defer src="pro.js" integrity="' + hash + '"></script>'));
-      } else {
-        assert.ok(policy.split('; ').includes("script-src 'none'"));
-        assert.doesNotMatch(html, /<script/i);
-      }
+      assert.ok(policy.split('; ').includes("script-src 'none'"));
+      assert.doesNotMatch(html, /<script/i);
       assert.ok(html.indexOf('Content-Security-Policy') < html.indexOf('<link'));
       continue;
     }
@@ -96,4 +87,15 @@ test('pages with analytics initialize local consent before other scripts and per
     assert.doesNotMatch(policy, /https:\/\/\*\.(?:google|doubleclick|googlesyndication)|unsafe-eval/);
   }
   for (const asset of ['assets/ads-measurement.js', 'assets/ads-measurement.css']) assert.ok(existsSync(path.join(output, asset)), asset);
+});
+
+test('TU-IA serves only static previews, never the private editor', () => {
+  requireBuild();
+  const aula = path.join(output, 'TU-IA');
+  const html = readFileSync(path.join(aula, 'pro.html'), 'utf8');
+  assert.equal(existsSync(path.join(aula, 'pro.js')), false);
+  assert.doesNotMatch(html, /pro\.js|<input|<textarea|<script|<iframe|academia\/editor/i);
+  const links = [...html.matchAll(/<img src="(recursos\/vista-[a-z0-9-]+\.png)"/g)].map(m => m[1]);
+  assert.equal(new Set(links).size, 126);
+  for (const link of links) assert.ok(existsSync(path.join(aula, link)));
 });
