@@ -61,10 +61,19 @@ test('public routes, downloads, Three.js, checkout and the custom domain survive
   assert.ok(leadPolicy.includes('https://api.web3forms.com'));
 });
 
-test('all published pages initialize local consent before other scripts and permit only named Ads hosts', () => {
+test('pages with analytics initialize local consent before other scripts and permit only named Ads hosts', () => {
   requireBuild();
   for (const file of readdirSync(output, { recursive: true }).filter(file => file.endsWith('.html'))) {
     const html = readFileSync(path.join(output, file), 'utf8');
+    if (file.split(path.sep)[0] === 'TU-IA') {
+      const policy = policyFrom(html);
+      for (const directive of ['default-src', 'script-src', 'connect-src', 'frame-src', 'form-action', 'object-src', 'base-uri']) {
+        assert.ok(policy.split('; ').includes(directive + " 'none'"), file);
+      }
+      assert.doesNotMatch(html, /<script|ads-measurement|<iframe|<form|<base\b/i);
+      assert.ok(html.indexOf('Content-Security-Policy') < html.indexOf('<link'));
+      continue;
+    }
     assert.equal((html.match(/src="\/assets\/ads-measurement.js"/g) || []).length, 1, file);
     assert.ok(html.indexOf('http-equiv="Content-Security-Policy"') < html.indexOf('/assets/ads-measurement.js'));
     assert.match(html, /<link rel="stylesheet" href="\/assets\/ads-measurement.css">/);

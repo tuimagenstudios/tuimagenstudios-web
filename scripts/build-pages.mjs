@@ -1,3 +1,4 @@
+import { checkInventory, classroomFile } from './tu-ia.mjs';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -16,12 +17,11 @@ mkdirSync(output, { recursive: true });
 const directories = new Set(['assets', 'automatizaciones-ia', 'bots-ia', 'despertar', 'diseno-grafico', 'diseno-web', 'marketing-digital', 'publicidad-google-ads', 'verificacion', 'lead-magnet', 'demo-ac-motors-a2f56e', 'demo-pies-story-879c7d', 'whatsapp', 'hablemos']);
 const rootFiles = new Set(['CNAME', 'index.html', 'site.js', 'script.js', 'home-3d.js', 'styles.css', 'logo.png', 'logo-dark.png', 'og-image.png', 'robots.txt', 'sitemap.xml', 'terminos.html', 'privacidad.html', 'reembolsos.html', '404.html']);
 const publicExtension = /\.(html|css|js|png|jpe?g|webp|svg|gif|ico|pdf|woff2?|ttf|otf|txt|xml)$/i;
-const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean)
-  .filter(file => {
+const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
+checkInventory(tracked);
+const files = tracked.filter(file => {
     if (file.split('/').some(segment => segment.startsWith('.') || segment.startsWith('_'))) return false;
-    if (file.startsWith('TU-IA/')) {
-      return publicExtension.test(file) || /^TU-IA\/recursos\/(tarjeta|peluqueria|web)\.mp4$/.test(file);
-    }
+    if (file.startsWith('TU-IA/')) return true;
     return (file.startsWith('coffee-republic/') && (publicExtension.test(file) || file === 'coffee-republic/menu.json' || file === 'coffee-republic/carta.webmanifest' || /^coffee-republic\/(motion|media)\/[\w-]+\.mp4$/i.test(file))) || rootFiles.has(file) || /^[a-f0-9]{32}\.txt$/.test(file) ||
       (directories.has(file.split('/')[0]) && publicExtension.test(file));
   });
@@ -64,7 +64,10 @@ for (const file of files) {
   if (!source.startsWith(root + path.sep) || lstatSync(source).isSymbolicLink()) throw new Error('Unsafe public source');
   const dest = path.join(output, file);
   mkdirSync(path.dirname(dest), { recursive: true });
-  if (file.endsWith('.html')) {
+  if (file.startsWith('TU-IA/')) {
+    writeFileSync(dest, classroomFile(file, readFileSync(source)));
+    if (file.endsWith('.html')) pages++;
+  } else if (file.endsWith('.html')) {
     writeFileSync(dest, hardenHtml(readFileSync(source, 'utf8'), file));
     pages++;
   } else copyFileSync(source, dest);
