@@ -1,4 +1,4 @@
-/* Tuimagenstudio · aviso de cookies y línea legal del pie.
+/* TuimagenStudios · aviso de cookies y línea legal del pie.
    Clarity solo se carga si la persona acepta. La elección se guarda en el navegador. */
 (function () {
   "use strict";
@@ -54,7 +54,7 @@
     var pie = document.querySelector("footer") || document.body;
     var s = document.createElement("small");
     s.className = "ti-legal";
-    s.innerHTML = "© Derechos reservados · TuimagenStudio · COFREP<br>Responsable: Natalia Valeria García · " +
+    s.innerHTML = "© Derechos reservados · TuimagenStudios · COFREP<br>Responsable: Natalia Valeria García · " +
       '<a href="mailto:tuimagenstudio@gmail.com">tuimagenstudio@gmail.com</a><br>' +
       '<a href="/terminos.html">Términos y condiciones</a>·<a href="/privacidad.html">Privacidad</a>·' +
       '<a href="/reembolsos.html">Botón de arrepentimiento</a>·<button type="button">Configurar cookies</button>';

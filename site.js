@@ -133,7 +133,7 @@ function buildWhatsAppUrl(message) {
 }
 
 whatsappLinks.forEach((link) => {
-  const message = link.dataset.whatsappMessage || 'Hola TUIMAGENSTUDIOS, quiero consultar por un proyecto.'
+  const message = link.dataset.whatsappMessage || 'Hola TuimagenStudios, quiero consultar por un proyecto.'
   link.href = buildWhatsAppUrl(message)
   link.target = '_blank'
   link.rel = 'noopener noreferrer'
@@ -154,7 +154,7 @@ const CONTACT_DRAFT_KEY = 'tuimagen-borrador'
 function buildContactMessage({ name, projectType, message, termsVersion, privacyVersion, date }) {
   const version = [...new Set([termsVersion, privacyVersion])].join('/')
   const text = [
-    'Hola TUIMAGENSTUDIOS, quiero consultar por un proyecto.',
+    'Hola TuimagenStudios, quiero consultar por un proyecto.',
     `Nombre: ${name.trim()}`,
     `Tipo de proyecto: ${projectType.trim()}`,
     `Mensaje: ${message.trim()}`,
