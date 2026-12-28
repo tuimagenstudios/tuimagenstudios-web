@@ -1701,7 +1701,7 @@ h1 span:last-child {
 
 .branches-grid article {
   display: grid;
-  grid-template-columns: 55mm 1fr;
+  grid-template-columns: 72mm 1fr;
   align-items: center;
   gap: 4mm;
   padding: 2.4mm 4mm;
