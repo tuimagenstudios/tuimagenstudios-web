@@ -10,6 +10,8 @@
 
   function cargarClarity() {
     if (window.clarity && window.clarity.cargado) return;
+    /* La página que muestra el mensaje escrito por la persona nunca se graba. */
+    if (location.pathname.indexOf("/hablemos/") === 0 && location.hash === "#mensaje") return;
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
@@ -61,9 +63,7 @@
   }
 
   function abrirPreferencias() {
-    var boton = document.querySelector(".ads-consent-settings");
-    var panel = document.getElementById("ads-measurement-preferences");
-    if (boton && panel) { if (panel.hidden) boton.click(); panel.scrollIntoView({ block: "nearest" }); }
+    if (window.tiAbrirMedicion) window.tiAbrirMedicion();
     else mostrarAviso();
   }
   window.tiConfigurarCookies = abrirPreferencias;

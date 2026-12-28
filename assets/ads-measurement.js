@@ -9,7 +9,9 @@
   var loaded = false;
   var converted = false;
   var url = new URL(window.location.href);
-  var contactText = (url.searchParams.get('texto') || '').slice(0, 1000);
+  var contactText = url.searchParams.get('texto') || '';
+  var origin = url.searchParams.get('origen');
+  var origins = ['portafolio', 'inicio', 'ads', 'casos', 'servicios'];
   var safeToLoad = true;
 
   // Keep the contact message only in this closure, never in Google's URL fields.
@@ -64,6 +66,14 @@
   try { choice = window.localStorage.getItem(preferenceKey); } catch (_) {}
   loadGoogle();
 
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+    if (tag === 'button') node.type = 'button';
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
   function ready() {
     if (contactText && /^\/(hablemos|whatsapp)\/(?:index\.html)?$/.test(window.location.pathname)) {
       var wa = document.querySelector('.btn-wa');
@@ -73,20 +83,72 @@
     }
     contactText = '';
 
-    var panel = document.createElement('section');
-    panel.className = 'ads-consent-panel';
+    var opener = null;
+    var panel = element('section', 'ads-consent-panel');
     panel.id = 'ads-measurement-preferences';
     panel.setAttribute('aria-label', 'Preferencias de medición publicitaria');
+    panel.setAttribute('tabindex', '-1');
     panel.hidden = choice === 'granted' || choice === 'denied';
-    var text = document.createElement('p');
-    text.textContent = '¿Nos permitís medir la web? Usamos Microsoft Clarity para ver cómo se navega (con los formularios ocultos) y Google Ads para saber si los anuncios generan clics a WhatsApp, sin personalizar anuncios ni enviar lo que escribas. Ambos usan cookies y solo se activan si aceptás. Podés cambiar tu elección cuando quieras desde «Configurar cookies» al pie. Más detalle en /privacidad.html';
-    panel.appendChild(text);
-    var settings = document.createElement('button');
-    settings.type = 'button';
-    settings.className = 'ads-consent-settings';
-    settings.textContent = 'Preferencias de medición';
-    settings.setAttribute('aria-controls', panel.id);
-    settings.setAttribute('aria-expanded', String(!panel.hidden));
+
+    var head = element('div', 'ads-consent-head');
+    head.appendChild(element('p', '', '¿Nos permitís medir el uso de la web?'));
+    var more = element('button', 'ads-consent-more', 'Qué se mide');
+    more.setAttribute('aria-controls', 'ads-measurement-detail');
+    more.setAttribute('aria-expanded', 'false');
+    head.appendChild(more);
+    panel.appendChild(head);
+
+    var actions = element('div', 'ads-consent-actions');
+    var reject = element('button', '', 'Rechazar medición');
+    reject.addEventListener('click', function () { choose('denied'); });
+    var accept = element('button', '', 'Aceptar medición');
+    accept.addEventListener('click', function () { choose('granted'); });
+    actions.appendChild(reject);
+    actions.appendChild(accept);
+    panel.appendChild(actions);
+
+    var detail = element('p', 'ads-consent-detail', 'Usamos Microsoft Clarity para ver cómo se navega (con los formularios ocultos) y Google Ads para saber si los anuncios generan clics a WhatsApp, sin personalizar anuncios ni enviar lo que escribas. Ambos usan cookies y solo se activan si aceptás. Podés cambiar tu elección cuando quieras desde «Configurar cookies» al pie. ');
+    detail.id = 'ads-measurement-detail';
+    detail.hidden = true;
+    var privacy = element('a', '', 'Más detalle en Privacidad');
+    privacy.href = '/privacidad.html';
+    detail.appendChild(privacy);
+    panel.appendChild(detail);
+    more.addEventListener('click', function () {
+      detail.hidden = !detail.hidden;
+      more.setAttribute('aria-expanded', String(!detail.hidden));
+      reserveSpace();
+    });
+
+    // Leaves room under the page for the panel, so nothing stays hidden behind it.
+    function reserveSpace() {
+      var root = document.documentElement;
+      if (panel.hidden) {
+        root.classList.remove('ads-consent-open');
+        root.style.removeProperty('--ads-consent-space');
+        return;
+      }
+      root.style.setProperty('--ads-consent-space', (panel.offsetHeight + 24) + 'px');
+      root.classList.add('ads-consent-open');
+    }
+
+    function show() {
+      if (panel.hidden) opener = document.activeElement;
+      panel.hidden = false;
+      reserveSpace();
+      panel.focus({ preventScroll: true });
+    }
+
+    function close() {
+      panel.hidden = true;
+      reserveSpace();
+      var target = opener;
+      if (!target || target === document.body) {
+        target = document.querySelector('main') || document.body;
+        target.setAttribute('tabindex', '-1');
+      }
+      target.focus({ preventScroll: true });
+    }
 
     function choose(value) {
       choice = value;
@@ -94,37 +156,39 @@
       if (loaded) window.gtag('consent', 'update', consentState(value === 'granted'));
       else loadGoogle();
       try { window.dispatchEvent(new CustomEvent('ti-consent', { detail: value })); } catch (_) {}
-      panel.hidden = true;
-      settings.setAttribute('aria-expanded', 'false');
-      settings.focus();
+      close();
     }
-    var accept = document.createElement('button');
-    accept.type = 'button';
-    accept.textContent = 'Aceptar medición';
-    accept.addEventListener('click', function () { choose('granted'); });
-    var reject = document.createElement('button');
-    reject.type = 'button';
-    reject.textContent = 'Rechazar medición';
-    reject.addEventListener('click', function () { choose('denied'); });
-    panel.appendChild(accept);
-    panel.appendChild(reject);
-    settings.addEventListener('click', function () {
-      panel.hidden = !panel.hidden;
-      settings.setAttribute('aria-expanded', String(!panel.hidden));
-      if (!panel.hidden) accept.focus();
-    });
+
     panel.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        panel.hidden = true;
-        settings.setAttribute('aria-expanded', 'false');
-        settings.focus();
-      }
+      if (event.key === 'Escape' && (choice === 'granted' || choice === 'denied')) close();
     });
+    window.tiAbrirMedicion = show;
     document.body.appendChild(panel);
-    document.body.appendChild(settings);
+    // Pages with the legal footer already have their own «Configurar cookies».
+    if (!document.querySelector('script[src*="assets/legal.js"]')) {
+      var settings = element('button', 'ads-consent-settings', 'Configurar cookies');
+      settings.setAttribute('aria-controls', panel.id);
+      settings.addEventListener('click', show);
+      document.body.appendChild(settings);
+    }
+    reserveSpace();
+    window.addEventListener('load', reserveSpace);
+    if (window.ResizeObserver) new window.ResizeObserver(reserveSpace).observe(panel);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
   else ready();
+
+  // Contact channel chosen on /hablemos/, only with consent and with Clarity loaded.
+  document.addEventListener('click', function (event) {
+    if (!event.isTrusted || choice !== 'granted' || typeof window.clarity !== 'function') return;
+    if (!/^\/hablemos\/(?:index\.html)?$/.test(window.location.pathname)) return;
+    var target = event.target;
+    if (!target.closest) return;
+    var name = target.closest('.btn-wa') ? 'contacto_whatsapp' : target.closest('.btn-web') ? 'contacto_chat' : '';
+    if (!name) return;
+    window.clarity('event', name);
+    if (origins.indexOf(origin) !== -1) window.clarity('set', 'origen', origin);
+  });
 
   document.addEventListener('click', function (event) {
     if (!event.isTrusted || event.defaultPrevented || choice !== 'granted' || !loaded || converted) return;

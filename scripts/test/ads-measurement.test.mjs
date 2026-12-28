@@ -6,11 +6,14 @@ import vm from 'node:vm';
 const sourcePath = new URL('../../assets/ads-measurement.js', import.meta.url);
 const source = existsSync(sourcePath) ? readFileSync(sourcePath, 'utf8') : '';
 
-function browser({ url = 'https://tuimagenstudios.com/hablemos/?texto=Nombre%20privado&gclid=Click_123', choice, storageBlocked = false } = {}) {
-  const listeners = {}, elements = [], scripts = [], timers = [], navigations = [];
+function browser({ url = 'https://tuimagenstudios.com/hablemos/?texto=Nombre%20privado&gclid=Click_123', choice, storageBlocked = false, legalFooter = false } = {}) {
+  const listeners = {}, elements = [], scripts = [], timers = [], navigations = [], clarity = [];
   const storage = new Map(choice ? [['tuimagen-ads-consent-v1', choice]] : []);
   function element(tag) {
-    const el = { tagName: tag.toUpperCase(), children: [], hidden: false, style: {}, attributes: {}, listeners: {},
+    const properties = {}, classes = new Set();
+    const el = { tagName: tag.toUpperCase(), children: [], hidden: false, attributes: {}, listeners: {}, offsetHeight: 110,
+      style: { properties, setProperty(key, value) { properties[key] = value; }, removeProperty(key) { delete properties[key]; } },
+      classList: { add: name => classes.add(name), remove: name => classes.delete(name), contains: name => classes.has(name) },
       appendChild(child) { this.children.push(child); if (child.tagName === 'SCRIPT') scripts.push(child); return child; },
       setAttribute(key, value) { this.attributes[key] = value; },
       addEventListener(type, fn) { this.listeners[type] = fn; },
@@ -25,8 +28,9 @@ function browser({ url = 'https://tuimagenstudios.com/hablemos/?texto=Nombre%20p
   location.assign = href => navigations.push(href);
   const document = {
     readyState: 'loading', referrer: 'https://tuimagenstudios.com/?texto=ReferrerPrivado',
-    head: element('head'), body: element('body'), createElement: element,
-    querySelector: sel => sel === '.btn-wa' ? wa : sel === '.btn-web' ? chat : null,
+    head: element('head'), body: element('body'), documentElement: element('html'), createElement: element,
+    querySelector: sel => sel === '.btn-wa' ? wa : sel === '.btn-web' ? chat :
+      legalFooter && sel === 'script[src*="assets/legal.js"]' ? {} : null,
     addEventListener(type, fn) { (listeners[type] ||= []).push(fn); }
   };
   const context = { document, location, URL, URLSearchParams, Date, console,
@@ -46,7 +50,13 @@ function browser({ url = 'https://tuimagenstudios.com/hablemos/?texto=Nombre%20p
     listeners.click?.forEach(fn => fn(event)); return event;
   };
   const commands = () => (context.dataLayer || []).map(args => [...args]);
-  return { context, document, scripts, storage, timers, navigations, wa, chat, button, click, commands };
+  const loadClarity = () => { context.clarity = (...args) => clarity.push(args); };
+  const contactClick = selector => {
+    const target = { closest: wanted => wanted === selector ? { href: chat.href } : null };
+    listeners.click?.forEach(fn => fn({ isTrusted: true, defaultPrevented: true, target, preventDefault() {} }));
+  };
+  const panel = () => elements.find(el => el.className === 'ads-consent-panel');
+  return { context, document, scripts, storage, timers, navigations, wa, chat, button, click, commands, clarity, loadClarity, contactClick, panel };
 }
 
 test('basic consent loads no Google code until acceptance and remembers rejection', () => {
@@ -58,7 +68,7 @@ test('basic consent loads no Google code until acceptance and remembers rejectio
   assert.equal(b.scripts.length, 0);
   assert.equal(b.click().defaultPrevented, false);
   assert.equal(b.commands().filter(c => c[0] === 'event').length, 0);
-  assert.ok(b.button('Preferencias de medición'));
+  assert.ok(b.button('Configurar cookies'));
 });
 
 test('acceptance initializes Ads once with restricted consent and sanitized URLs', () => {
@@ -134,10 +144,69 @@ test('saved rejection and unavailable storage keep navigation working', () => {
 
 test('revoking acceptance updates consent and stops conversion events', () => {
   const b = browser({ choice: 'granted' });
-  b.button('Preferencias de medición')?.click();
+  b.button('Configurar cookies')?.click();
   b.button('Rechazar medición')?.click();
   assert.equal(b.storage.get('tuimagen-ads-consent-v1'), 'denied');
   assert.equal(b.commands().filter(c => c[0] === 'consent').at(-1)[2].ad_storage, 'denied');
   assert.equal(b.click().defaultPrevented, false);
   assert.equal(b.commands().filter(c => c[0] === 'event').length, 0);
+});
+
+test('the panel reserves room while open and releases it after choosing', () => {
+  const b = browser();
+  const root = b.document.documentElement;
+  assert.equal(root.style.properties['--ads-consent-space'], '134px');
+  assert.ok(root.classList.contains('ads-consent-open'));
+  b.button('Aceptar medición').click();
+  assert.equal(b.panel().hidden, true);
+  assert.equal(root.style.properties['--ads-consent-space'], undefined);
+  assert.equal(root.classList.contains('ads-consent-open'), false);
+});
+
+test('Escape closes the panel only when a choice was already saved', () => {
+  const first = browser();
+  first.panel().listeners.keydown({ key: 'Escape' });
+  assert.equal(first.panel().hidden, false);
+  const saved = browser({ choice: 'denied' });
+  saved.context.tiAbrirMedicion();
+  assert.equal(saved.panel().hidden, false);
+  saved.panel().listeners.keydown({ key: 'Escape' });
+  assert.equal(saved.panel().hidden, true);
+  assert.equal(saved.scripts.length, 0);
+});
+
+test('pages with the legal footer get no second cookie button', () => {
+  const b = browser({ legalFooter: true });
+  assert.equal(b.button('Configurar cookies'), undefined);
+  assert.equal(typeof b.context.tiAbrirMedicion, 'function');
+});
+
+test('contact channel reaches Clarity only with consent, with a closed list of origins', () => {
+  const url = origin => `https://tuimagenstudios.com/hablemos/?origen=${origin}`;
+  const b = browser({ choice: 'granted', url: url('portafolio') });
+  b.contactClick('.btn-web');
+  assert.equal(b.clarity.length, 0, 'nothing is queued before Clarity loads');
+  b.loadClarity();
+  b.contactClick('.btn-web');
+  b.contactClick('.btn-wa');
+  assert.deepEqual(b.clarity, [['event', 'contacto_chat'], ['set', 'origen', 'portafolio'],
+    ['event', 'contacto_whatsapp'], ['set', 'origen', 'portafolio']]);
+  assert.equal(b.commands().filter(c => c[0] === 'event').length, 0, 'the chat is not a Google conversion');
+
+  const unknown = browser({ choice: 'granted', url: url('Juan%20Perez') });
+  unknown.loadClarity();
+  unknown.contactClick('.btn-wa');
+  assert.deepEqual(unknown.clarity, [['event', 'contacto_whatsapp']]);
+
+  const rejected = browser({ choice: 'denied', url: url('ads') });
+  rejected.loadClarity();
+  rejected.contactClick('.btn-wa');
+  assert.equal(rejected.clarity.length, 0);
+});
+
+test('a long texto reaches both contact links whole', () => {
+  const long = 'á'.repeat(1500);
+  const b = browser({ url: `https://tuimagenstudios.com/hablemos/?texto=${encodeURIComponent(long)}` });
+  assert.equal(new URL(b.wa.href).searchParams.get('text'), long);
+  assert.equal(new URL(b.chat.href).searchParams.get('texto'), long);
 });

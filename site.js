@@ -2,7 +2,6 @@ const header = document.getElementById('siteHeader')
 const menuToggle = document.getElementById('menuToggle')
 const navLinks = document.getElementById('navLinks')
 const contactForm = document.getElementById('contactForm')
-const formSuccess = document.getElementById('formSuccess')
 const formError = document.getElementById('formError')
 const cursorGlow = document.getElementById('cursorGlow')
 const parallaxLayers = [...document.querySelectorAll('.parallax-layer')]
@@ -128,7 +127,9 @@ document.querySelectorAll('.btn, .project-card a').forEach((item) => {
 function buildWhatsAppUrl(message) {
   const encodedMessage = encodeURIComponent(message)
   // Lleva a la página donde cada persona elige WhatsApp o el chat web, con el mensaje listo.
-  return `https://tuimagenstudios.com/hablemos/?texto=${encodedMessage}`
+  const path = window.location.pathname
+  const origin = path === '/' || path === '/index.html' ? 'inicio' : path.startsWith('/publicidad-google-ads/') ? 'ads' : 'servicios'
+  return `https://tuimagenstudios.com/hablemos/?origen=${origin}&texto=${encodedMessage}`
 }
 
 whatsappLinks.forEach((link) => {
@@ -146,40 +147,90 @@ whatsappLinks.forEach((link) => {
   })
 })
 
+// El chat admite hasta esta cantidad de caracteres, medidos con .length.
+const CONTACT_MESSAGE_LIMIT = 1000
+const CONTACT_DRAFT_KEY = 'tuimagen-borrador'
+
+function buildContactMessage({ name, projectType, message, termsVersion, privacyVersion, date }) {
+  const version = [...new Set([termsVersion, privacyVersion])].join('/')
+  const text = [
+    'Hola TUIMAGENSTUDIOS, quiero consultar por un proyecto.',
+    `Nombre: ${name.trim()}`,
+    `Tipo de proyecto: ${projectType.trim()}`,
+    `Mensaje: ${message.trim()}`,
+    '',
+    `Acepté Términos y Privacidad (${version}, ${date})`
+  ].join('\n')
+  return { text, remaining: CONTACT_MESSAGE_LIMIT - text.length }
+}
+
+function readContactMessage() {
+  const fields = contactForm.elements
+  return buildContactMessage({
+    name: fields.name.value,
+    projectType: fields.projectType.value,
+    message: fields.message.value,
+    termsVersion: fields.aceptaTerminos.value,
+    privacyVersion: fields.aceptaPrivacidad.value,
+    date: new Date().toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' })
+  })
+}
+
+const messageCounter = document.getElementById('messageCounter')
+const messageStatus = document.getElementById('messageStatus')
+const formFallback = document.getElementById('formFallback')
+let statusTimer
+
+const countCharacters = (n) => `${n} ${n === 1 ? 'carácter' : 'caracteres'}`
+
+function updateMessageCounter() {
+  const { remaining } = readContactMessage()
+  const exceeded = remaining < 0
+  const label = exceeded
+    ? `Te pasaste por ${countCharacters(-remaining)}. Acortá el mensaje para seguir.`
+    : remaining === 1 ? 'Te queda 1 carácter' : `Te quedan ${countCharacters(remaining)}`
+  messageCounter.textContent = label
+  messageCounter.classList.toggle('is-over', exceeded)
+  contactForm.elements.message.setAttribute('aria-invalid', String(exceeded))
+  // El lector de pantalla se entera cuando la persona deja de escribir, no en cada tecla.
+  clearTimeout(statusTimer)
+  statusTimer = setTimeout(() => { messageStatus.textContent = label }, 900)
+}
+
+if (contactForm) {
+  updateMessageCounter()
+  contactForm.addEventListener('input', updateMessageCounter)
+  contactForm.addEventListener('change', updateMessageCounter)
+}
+
 contactForm?.addEventListener('submit', (event) => {
   event.preventDefault()
 
-  formSuccess?.classList.remove('show')
+  formFallback.hidden = true
   formError?.classList.remove('show')
 
-  const data = new FormData(contactForm)
-  const name = String(data.get('name') || '').trim()
-  const projectType = String(data.get('projectType') || '').trim()
-  const message = String(data.get('message') || '').trim()
-
-  if (!name || !projectType || !message) {
+  const fields = contactForm.elements
+  if (!fields.name.value.trim() || !fields.projectType.value || !fields.message.value.trim() ||
+      !fields.aceptaTerminos.checked || !fields.aceptaPrivacidad.checked) {
     contactForm.reportValidity()
     return
   }
 
-  if (!data.get('aceptaTerminos') || !data.get('aceptaPrivacidad')) {
-    contactForm.reportValidity()
+  const { text, remaining } = readContactMessage()
+  updateMessageCounter()
+  if (remaining < 0) {
+    fields.message.focus()
     return
   }
 
-  const whatsappMessage = [
-    'Hola TUIMAGENSTUDIOS, quiero consultar por un proyecto.',
-    `Nombre: ${name}`,
-    `Tipo de proyecto: ${projectType}`,
-    `Mensaje: ${message}`,
-    `Acepté Términos (${data.get('aceptaTerminos')}) y Privacidad (${data.get('aceptaPrivacidad')}) el ${new Date().toLocaleString('es-AR')}`
-  ].join('\n')
-
-  if (!TUIMAGEN_WHATSAPP_NUMBER) {
-    formError?.classList.add('show')
+  // El mensaje viaja en la memoria de la pestaña, nunca en la dirección.
+  try {
+    window.sessionStorage.setItem(CONTACT_DRAFT_KEY, text)
+  } catch {
+    document.getElementById('formFallbackWhatsApp').href =
+      `https://wa.me/${TUIMAGEN_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+    formFallback.hidden = false
     return
   }
-
-  formSuccess?.classList.add('show')
-  window.open(buildWhatsAppUrl(whatsappMessage), '_blank', 'noopener,noreferrer')
+  window.location.assign('/hablemos/#mensaje')
 })

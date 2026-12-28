@@ -1,19 +1,4 @@
 <!DOCTYPE html>
-<!--
-  BORRADOR — NO PUBLICADO (creado el 27/10/2026)
-  Esta página está en el repositorio pero NO se publica en tuimagenstudios.com porque:
-    1. La carpeta "publicidad-google-ads" no figura en la lista "directories" de scripts/build-pages.mjs.
-    2. Tiene <meta name="robots" content="noindex, nofollow">.
-    3. No está enlazada desde ninguna página ni figura en sitemap.xml.
-
-  Para publicarla cuando estés lista:
-    - Agregá 'publicidad-google-ads' a "directories" en scripts/build-pages.mjs.
-    - Cambiá el meta robots a "index, follow".
-    - Agregá la URL a sitemap.xml y un enlace desde la home (sección Servicios) y desde /marketing-digital/.
-    - Definí los precios de los planes (buscá "Precio a consultar").
-    - Si tenés casos reales con permiso del cliente, sumalos en la sección #work.
-    - Corré: node --test scripts/test/pages-security.test.mjs
--->
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -21,15 +6,15 @@
   <meta name="robots" content="index, follow" />
 
   <title>Publicidad en Google Ads (pago por clic) para marcas y negocios | Tuimagenstudio</title>
-  <meta name="description" content="Gestión de campañas de Google Ads: auditoría, palabras clave, configuración, medición de conversiones, optimización y reportes claros para que te encuentren cuando te buscan." />
+  <meta name="description" content="Gestión de campañas de Google Ads: revisión, palabras clave, medición de conversiones y reportes claros para que te encuentren cuando te buscan." />
   <link rel="canonical" href="https://tuimagenstudios.com/publicidad-google-ads/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Tuimagenstudios" />
   <meta property="og:title" content="Publicidad en Google Ads (pago por clic) para marcas y negocios | Tuimagenstudios" />
-  <meta property="og:description" content="Campañas de Google Ads con estrategia, medición real y reportes claros. Auditoría inicial sin costo." />
+  <meta property="og:description" content="Campañas de Google Ads con estrategia, medición real y reportes claros. Revisión inicial sin costo." />
   <meta property="og:url" content="https://tuimagenstudios.com/publicidad-google-ads/" />
-  <meta property="og:image" content="https://tuimagenstudios.com/assets/brand/og-tuimagenstudio.jpg" />
+  <meta property="og:image" content="https://tuimagenstudios.com/assets/brand/og-google-ads.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Tuimagenstudios, publicidad en Google Ads" />
@@ -37,8 +22,8 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Publicidad en Google Ads (pago por clic) para marcas y negocios | Tuimagenstudios" />
-  <meta name="twitter:description" content="Campañas de Google Ads con estrategia, medición real y reportes claros. Auditoría inicial sin costo." />
-  <meta name="twitter:image" content="https://tuimagenstudios.com/assets/brand/og-tuimagenstudio.jpg" />
+  <meta name="twitter:description" content="Campañas de Google Ads con estrategia, medición real y reportes claros. Revisión inicial sin costo." />
+  <meta name="twitter:image" content="https://tuimagenstudios.com/assets/brand/og-google-ads.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
   <link rel="alternate icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png" />
@@ -50,6 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="preload" href="../assets/brand/logo-tuimagenstudios-neon.webp" as="image" type="image/webp" />
   <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="/assets/servicios.css?v=1" />
   <link rel="stylesheet" href="./ppc.css" />
 
   <script type="application/ld+json">
@@ -75,7 +61,7 @@
         "provider": { "@id": "https://tuimagenstudios.com/#organization" },
         "availableChannel": {
           "@type": "ServiceChannel",
-          "serviceUrl": "https://wa.me/542281375390",
+          "serviceUrl": "https://tuimagenstudios.com/hablemos/?origen=ads",
           "availableLanguage": ["es"]
         }
       },
@@ -83,12 +69,12 @@
         "@type": "FAQPage",
         "@id": "https://tuimagenstudios.com/publicidad-google-ads/#faq",
         "mainEntity": [
-          { "@type": "Question", "name": "¿Cuánto tengo que invertir en anuncios?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de tu rubro, tu zona y cuánto cuesta cada clic en tu mercado. En la auditoría inicial estimamos un presupuesto de arranque realista. La inversión en anuncios se paga directamente a Google y es aparte de la gestión." } },
-          { "@type": "Question", "name": "¿La auditoría inicial tiene costo?", "acceptedAnswer": { "@type": "Answer", "text": "No. Revisamos tu cuenta actual (o tu mercado, si todavía no anunciás) y te entregamos un plan de acción, lo contrates o no." } },
+          { "@type": "Question", "name": "¿Cuánto tengo que invertir en anuncios?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de tu rubro, tu zona y cuánto cuesta cada clic en tu mercado. En la revisión inicial estimamos un presupuesto de arranque realista. La inversión en anuncios se paga directamente a Google y es aparte de la gestión." } },
+          { "@type": "Question", "name": "¿La revisión inicial tiene costo?", "acceptedAnswer": { "@type": "Answer", "text": "No. Revisamos tu cuenta actual (o tu mercado, si todavía no anunciás) y te entregamos un plan de acción, lo contrates o no." } },
           { "@type": "Question", "name": "¿En cuánto tiempo se ven resultados?", "acceptedAnswer": { "@type": "Answer", "text": "Los anuncios pueden empezar a mostrarse en pocos días, pero las campañas necesitan unas semanas de datos para aprender y ajustarse. Por eso trabajamos con revisiones periódicas y objetivos por etapas." } },
           { "@type": "Question", "name": "¿Garantizan resultados?", "acceptedAnswer": { "@type": "Answer", "text": "No prometemos números que no dependen solo de nosotros: también influyen tu oferta, tus precios, tu sitio y la competencia. Sí garantizamos trabajo transparente, medición correcta y decisiones explicadas." } },
           { "@type": "Question", "name": "¿De quién es la cuenta de Google Ads?", "acceptedAnswer": { "@type": "Answer", "text": "Tuya. La cuenta queda a tu nombre y nosotros trabajamos con el acceso que nos des. Si un día dejamos de trabajar juntos, conservás todo el historial." } },
-          { "@type": "Question", "name": "¿Pueden trabajar sobre una cuenta que ya tengo?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Empezamos auditando lo que existe, corregimos la medición y la estructura, y conservamos lo que ya funciona." } }
+          { "@type": "Question", "name": "¿Pueden trabajar sobre una cuenta que ya tengo?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Empezamos revisando lo que existe, corregimos la medición y la estructura, y conservamos lo que ya funciona." } }
         ]
       }
     ]
@@ -113,8 +99,8 @@
         <a href="#services">Servicios</a>
         <a href="/#clientes">Clientes</a>
         <a href="#process">Proceso</a>
-        <a href="#work">Resultados</a>
-        <a href="#contact">Auditoría gratis</a>
+        <a href="#work">Qué medimos</a>
+        <a href="#auditoria">Revisión gratis</a>
       </div>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
@@ -133,23 +119,23 @@
       <div class="container service-hero-grid">
         <div class="service-hero-copy reveal">
           <p class="eyebrow">Publicidad en Google Ads · Pago por clic</p>
-          <h1>Que te encuentren justo cuando te están buscando.</h1>
+          <h1>¿Qué pasó después del clic?</h1>
           <p class="hero-subtitle">
-            Creamos y gestionamos campañas de Google Ads con estrategia, medición real y anuncios con la identidad de tu marca. Cada clic que pagás tiene que tener un motivo.
+            Si ya anunciás, revisamos qué búsquedas activan tus anuncios, de qué zonas llegan y cómo registrás las consultas. Si todavía no empezaste, contanos qué ofrecés y dónde trabajás.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://wa.me/542281375390" target="_blank" rel="noopener noreferrer" data-whatsapp-link data-whatsapp-message="Hola TUIMAGENSTUDIOS, quiero pedir una auditoría gratuita de Google Ads para mi negocio.">Pedir auditoría gratuita</a>
+            <a class="btn btn-primary" href="https://tuimagenstudios.com/hablemos/?origen=ads" target="_blank" rel="noopener noreferrer" data-whatsapp-link data-whatsapp-message="Hola, mi negocio se dedica a __. Trabajo en __. Ya anuncio / todavía no. Quiero conseguir __.">Pedir una revisión</a>
             <a class="btn btn-secondary" href="#process">Ver cómo trabajamos</a>
           </div>
           <div class="principles">
-            <span>Auditoría inicial sin costo</span>
+            <span>Revisión inicial sin costo</span>
             <span>Sin contratos de permanencia</span>
             <span>La cuenta es tuya</span>
           </div>
         </div>
 
         <div class="ppc-ad-visual reveal" aria-hidden="true">
-          <span class="panel-label">Red de Búsqueda</span>
+          <span class="panel-label">Simulación · Red de Búsqueda</span>
           <div class="ppc-search"><i></i><span id="ppcQuery">tu servicio + tu ciudad</span><b class="ppc-caret"></b></div>
           <div class="ppc-ad ppc-ad-main" id="ppcAd">
             <b>Patrocinado · tumarca.com</b>
@@ -162,9 +148,9 @@
             <p>El mismo texto de siempre.</p>
           </div>
           <div class="ppc-signals">
-            <span>Conversiones<em>↑</em></span>
-            <span>Costo por cliente<em>↓</em></span>
-            <span>Clics inútiles<em>✕</em></span>
+            <span>Acciones registradas</span>
+            <span>Costo por acción</span>
+            <span>Búsquedas excluidas</span>
           </div>
         </div>
       </div>
@@ -215,7 +201,7 @@
           <article class="depth-card service-detail-card reveal">
             <span class="card-index">04</span>
             <h3>Medición de conversiones</h3>
-            <p>Configuramos el seguimiento de ventas, formularios, llamadas y WhatsApp para saber qué funciona de verdad.</p>
+            <p>Configuramos el registro de acciones (formularios, llamadas, toques en WhatsApp y, si tu sitio lo permite, compras) para saber qué funciona.</p>
           </article>
           <article class="depth-card service-detail-card reveal">
             <span class="card-index">05</span>
@@ -230,7 +216,7 @@
           <article class="depth-card service-detail-card reveal">
             <span class="card-index">07</span>
             <h3>Seguimiento y optimización</h3>
-            <p>Revisamos términos de búsqueda, ofertas, anuncios y presupuesto para bajar el costo por cliente.</p>
+            <p>Revisamos términos de búsqueda, ofertas, anuncios y presupuesto para cuidar el costo por acción.</p>
           </article>
           <article class="depth-card service-detail-card reveal">
             <span class="card-index">08</span>
@@ -259,7 +245,7 @@
           <div class="ppc-compare-col reveal">
             <h3>Lo que suele pasar</h3>
             <ul>
-              <li>Te muestran clics e impresiones, pero no cuántos clientes trajeron.</li>
+              <li>Te muestran clics e impresiones, pero no qué pasó después.</li>
               <li>Anuncios genéricos que podrían ser de cualquier negocio.</li>
               <li>Contratos largos de permanencia.</li>
               <li>La cuenta queda a nombre de quien la gestiona.</li>
@@ -270,7 +256,7 @@
           <div class="ppc-compare-col is-us reveal" data-ppc-in>
             <h3>Con Tuimagenstudios</h3>
             <ul>
-              <li>Medimos conversiones reales: ventas, formularios, llamadas y WhatsApp.</li>
+              <li>Registramos las acciones (formularios, llamadas y toques en WhatsApp) sin contarlas como clientes.</li>
               <li>Anuncios escritos y diseñados con la identidad de tu marca.</li>
               <li>Trabajo mes a mes, sin permanencia mínima.</li>
               <li>La cuenta es tuya y siempre tenés acceso de administrador.</li>
@@ -286,12 +272,12 @@
       <div class="container">
         <div class="section-heading reveal">
           <p class="eyebrow">Proceso</p>
-          <h2>Cuatro pasos para convertir Google Ads en un canal de clientes.</h2>
+          <h2>Cuatro pasos para anunciar en Google sabiendo qué pasa.</h2>
         </div>
 
         <div class="process-steps ppc-steps" data-ppc-in>
           <article class="portfolio-card reveal">
-            <span>01 · Auditoría gratuita</span>
+            <span>01 · Revisión gratuita</span>
             <p>Analizamos tu cuenta o tu mercado y te entregamos un plan de acción, aunque no nos contrates.</p>
           </article>
           <article class="portfolio-card reveal">
@@ -304,7 +290,7 @@
           </article>
           <article class="portfolio-card reveal">
             <span>04 · Optimización continua</span>
-            <p>Ajustamos con datos para bajar el costo por cliente y escalar lo que funciona.</p>
+            <p>Ajustamos con datos para cuidar el costo por acción y reforzar lo que funciona.</p>
           </article>
         </div>
       </div>
@@ -319,7 +305,6 @@
           <p class="eyebrow">Planes de gestión</p>
           <h2>Elegí el punto de partida que se ajusta a tu negocio.</h2>
         </div>
-        <!-- Definir precios antes de publicar: reemplazar "Precio a consultar" en cada plan. -->
         <div class="ppc-plans">
           <article class="ppc-plan reveal">
             <h3>Inicio</h3>
@@ -332,7 +317,7 @@
               <li>Revisión de términos de búsqueda</li>
               <li>Reporte mensual</li>
             </ul>
-            <a class="btn btn-secondary btn-full" href="https://wa.me/542281375390" target="_blank" rel="noopener noreferrer" data-whatsapp-link data-whatsapp-message="Hola TUIMAGENSTUDIOS, quiero consultar por el plan Inicio de Google Ads.">Consultar</a>
+            <a class="btn btn-secondary btn-full" href="https://tuimagenstudios.com/hablemos/?origen=ads" target="_blank" rel="noopener noreferrer" data-whatsapp-link data-whatsapp-message="Hola TUIMAGENSTUDIOS, quiero consultar por el plan Inicio de Google Ads.">Consultar</a>
           </article>
           <article class="ppc-plan is-featured reveal">
             <span class="plan-tag">Recomendado</span>
@@ -346,7 +331,7 @@
               <li>Optimización semanal</li>
               <li>Reporte quincenal y reunión mensual</li>
             </ul>
-            <a class="btn btn-primary btn-full" href="https://wa.me/542281375390" target="_blank" rel="noopener noreferrer" data-whatsapp-link data-whatsapp-message="Hola TUIMAGENSTUDIOS, quiero consultar por el plan Crecimiento de Google Ads.">Consultar</a>
+            <a class="btn btn-primary btn-full" href="https://tuimagenstudios.com/hablemos/?origen=ads" target="_blank" rel="noopener noreferrer" data-whatsapp-link data-whatsapp-message="Hola TUIMAGENSTUDIOS, quiero consultar por el plan Crecimiento de Google Ads.">Consultar</a>
           </article>
           <article class="ppc-plan reveal">
             <h3>A medida</h3>
@@ -359,45 +344,126 @@
               <li>Seguimiento avanzado de conversiones y llamadas</li>
               <li>Reportes semanales</li>
             </ul>
-            <a class="btn btn-secondary btn-full" href="https://wa.me/542281375390" target="_blank" rel="noopener noreferrer" data-whatsapp-link data-whatsapp-message="Hola TUIMAGENSTUDIOS, quiero una propuesta a medida de Google Ads.">Pedir propuesta</a>
+            <a class="btn btn-secondary btn-full" href="https://tuimagenstudios.com/hablemos/?origen=ads" target="_blank" rel="noopener noreferrer" data-whatsapp-link data-whatsapp-message="Hola TUIMAGENSTUDIOS, quiero una propuesta a medida de Google Ads.">Pedir propuesta</a>
           </article>
         </div>
+
+        <h3 class="srv-subtitulo">Inicio y Crecimiento, lado a lado</h3>
+        <table class="srv-tabla" aria-label="Inicio y Crecimiento, lado a lado">
+          <thead>
+            <tr><th scope="col">Qué comparás</th><th scope="col">Inicio</th><th scope="col">Crecimiento</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Para quién es</th>
+              <td data-label="Inicio">Negocios que salen por primera vez a Google Ads.</td>
+              <td data-label="Crecimiento">Marcas que ya venden y quieren más clientes con el mismo presupuesto.</td>
+            </tr>
+            <tr>
+              <th scope="row">Campañas</th>
+              <td data-label="Inicio">1 campaña de Búsqueda.</td>
+              <td data-label="Crecimiento">Hasta 3 campañas (Búsqueda, Máximo rendimiento o Display), con anuncios y recursos con identidad de marca.</td>
+            </tr>
+            <tr>
+              <th scope="row">Cuenta</th>
+              <td data-label="Inicio">Investigación de palabras clave.</td>
+              <td data-label="Crecimiento">Auditoría y reestructura de la cuenta.</td>
+            </tr>
+            <tr>
+              <th scope="row">Seguimiento</th>
+              <td data-label="Inicio">Medición de conversiones y revisión de términos de búsqueda.</td>
+              <td data-label="Crecimiento">Optimización semanal.</td>
+            </tr>
+            <tr>
+              <th scope="row">Reportes</th>
+              <td data-label="Inicio">Mensual.</td>
+              <td data-label="Crecimiento">Quincenal y reunión mensual.</td>
+            </tr>
+            <tr>
+              <th scope="row">Precio</th>
+              <td data-label="Inicio">A consultar.</td>
+              <td data-label="Crecimiento">A consultar.</td>
+            </tr>
+          </tbody>
+        </table>
         <p class="ppc-note reveal">La inversión en anuncios se paga directamente a Google desde tu cuenta y no está incluida en la gestión.</p>
       </div>
     </section>
 
     <section class="service-section section-panel" id="work">
       <div class="container">
-        <!-- Cuando haya casos reales y con permiso del cliente, agregarlos acá (antes/después, rubro, métricas). -->
         <div class="section-heading reveal">
-          <p class="eyebrow">Resultados</p>
-          <h2>Lo que vas a ver en cada reporte.</h2>
+          <p class="eyebrow">Etapas</p>
+          <h2>Qué medimos</h2>
         </div>
         <div class="ppc-metrics" data-ppc-in>
           <article class="ppc-metric reveal">
-            <b>Conversiones</b>
-            <strong>Cuántos clientes llegaron</strong>
-            <p>Ventas, formularios, llamadas o mensajes de WhatsApp que salieron de los anuncios.</p>
+            <b>Etapa 1</b>
+            <strong>Clic</strong>
+            <p>Alguien tocó WhatsApp, llamó o envió un formulario: es una acción registrada, no un cliente.</p>
           </article>
           <article class="ppc-metric reveal">
-            <b>Costo por conversión</b>
-            <strong>Cuánto costó cada uno</strong>
-            <p>El número que define si la campaña es rentable para tu negocio.</p>
+            <b>Etapa 2</b>
+            <strong>Conversación</strong>
+            <p>El mensaje llegó de verdad.</p>
           </article>
           <article class="ppc-metric reveal">
-            <b>Retorno de la inversión</b>
-            <strong>Cuánto volvió de lo invertido</strong>
-            <p>Para tiendas online: ingresos generados frente a la inversión en anuncios.</p>
+            <b>Etapa 3</b>
+            <strong>Consulta pertinente</strong>
+            <p>Pide algo que ofrecés, en tu zona.</p>
           </article>
           <article class="ppc-metric reveal">
-            <b>Próximos pasos</b>
-            <strong>Qué cambiamos y por qué</strong>
-            <p>Búsquedas excluidas, anuncios probados y ajustes de presupuesto explicados.</p>
+            <b>Etapa 4</b>
+            <strong>Venta</strong>
+            <p>La confirmás vos.</p>
           </article>
         </div>
+        <ul class="srv-texto">
+          <li>Costo por acción: inversión en anuncios dividida por acciones registradas. Con cero acciones se informa «sin base», no cero.</li>
+          <li>ROAS: ingreso atribuido a los anuncios dividido por la inversión en anuncios. No es la ganancia.</li>
+          <li>Margen: ingreso menos anuncios, gestión, costo de lo vendido y horas de trabajo.</li>
+        </ul>
+        <p class="srv-texto"><a class="text-link" href="https://portfolio.tuimagenstudios.com/casos/google-ads-bots/" target="_blank" rel="noopener noreferrer">Mirá el diagnóstico de nuestra propia campaña, que no llegó a publicarse: 0 impresiones y 0 gasto.</a></p>
       </div>
     </section>
 
+    <section class="service-section section-panel">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">De la búsqueda al pedido</p>
+          <h2>Simulación del recorrido completo</h2>
+        </div>
+        <p class="srv-rotulo">Ejemplo con datos ficticios</p>
+        <ol class="srv-pasos">
+          <li><strong>Busca en Google</strong>Una persona de la zona escribe «cambiar vidrio de ventana».</li>
+          <li><strong>Ve el anuncio</strong>Aparece el anuncio de «Vidriería de ejemplo», con lo que hace y dónde trabaja.</li>
+          <li><strong>Entra a la web</strong>Hace clic, mira los trabajos y encuentra cómo consultar.</li>
+          <li><strong>Escribe por WhatsApp</strong>Pregunta si pueden cambiar el vidrio en su barrio.</li>
+          <li><strong>El asistente responde y deriva</strong>Contesta lo frecuente, como horario y zona, pide medidas y barrio, y pasa el pedido a una persona. El asistente es un servicio aparte de la gestión de anuncios.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="service-section section-panel" id="auditoria">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Antes de contratar</p>
+          <h2>Qué incluye la revisión gratuita</h2>
+        </div>
+        <div class="srv-grid">
+          <article class="srv-card reveal">
+            <h3>Si ya anunciás: revisión de la cuenta</h3>
+            <p>Las búsquedas que activan los anuncios, las zonas y las acciones que se registran.</p>
+          </article>
+          <article class="srv-card reveal">
+            <h3>Si todavía no anunciás: evaluación previa</h3>
+            <p>Qué ofrecés, dónde trabajás, qué busca la gente y si conviene empezar.</p>
+          </article>
+        </div>
+        <p class="srv-texto">Recibís un plan de acción por escrito, lo contrates o no. No incluye crear ni administrar campañas. El plazo lo acordamos cuando nos escribís.</p>
+        <p class="srv-texto"><a class="text-link" href="https://portfolio.tuimagenstudios.com/casos/google-ads-bots/" target="_blank" rel="noopener noreferrer">Ver un informe de ejemplo: nuestra propia campaña</a></p>
+      </div>
+    </section>
 
     <section class="service-section section-panel">
       <div class="container">
@@ -409,10 +475,10 @@
         <div class="faq-grid">
           <article class="demo-card faq-card reveal">
             <h3>¿Cuánto tengo que invertir en anuncios?</h3>
-            <p>Depende de tu rubro, tu zona y cuánto cuesta cada clic en tu mercado. En la auditoría inicial estimamos un presupuesto de arranque realista. La inversión en anuncios se paga directamente a Google y es aparte de la gestión.</p>
+            <p>Depende de tu rubro, tu zona y cuánto cuesta cada clic en tu mercado. En la revisión inicial estimamos un presupuesto de arranque realista. La inversión en anuncios se paga directamente a Google y es aparte de la gestión.</p>
           </article>
           <article class="demo-card faq-card reveal">
-            <h3>¿La auditoría inicial tiene costo?</h3>
+            <h3>¿La revisión inicial tiene costo?</h3>
             <p>No. Revisamos tu cuenta actual (o tu mercado, si todavía no anunciás) y te entregamos un plan de acción, lo contrates o no.</p>
           </article>
           <article class="demo-card faq-card reveal">
@@ -429,7 +495,7 @@
           </article>
           <article class="demo-card faq-card reveal">
             <h3>¿Pueden trabajar sobre una cuenta que ya tengo?</h3>
-            <p>Sí. Empezamos auditando lo que existe, corregimos la medición y la estructura, y conservamos lo que ya funciona.</p>
+            <p>Sí. Empezamos revisando lo que existe, corregimos la medición y la estructura, y conservamos lo que ya funciona.</p>
           </article>
         </div>
       </div>
@@ -441,10 +507,10 @@
       </div>
       <div class="container service-cta-panel reveal">
         <p class="eyebrow">Plan de acción</p>
-        <h2>Pedí tu auditoría gratuita y convertí Google Ads en un canal de clientes.</h2>
-        <p>Contanos tu rubro, tu zona y si ya tenés una cuenta. Abrimos una conversación por WhatsApp con el mensaje listo.</p>
+        <h2>Pedí tu revisión gratuita y sabé qué pasa después del clic.</h2>
+        <p>Contanos tu rubro, tu zona y si ya tenés una cuenta. Abrimos una conversación por WhatsApp o en el chat web, con el mensaje listo.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wa.me/542281375390" target="_blank" rel="noopener noreferrer" data-whatsapp-link data-whatsapp-message="Hola TUIMAGENSTUDIOS, quiero pedir una auditoría gratuita de Google Ads para mi negocio.">Pedir auditoría gratuita</a>
+          <a class="btn btn-primary" href="https://tuimagenstudios.com/hablemos/?origen=ads" target="_blank" rel="noopener noreferrer" data-whatsapp-link data-whatsapp-message="Hola, mi negocio se dedica a __. Trabajo en __. Ya anuncio / todavía no. Quiero conseguir __.">Pedir una revisión</a>
           <a class="btn btn-secondary" href="../">Volver a la home</a>
         </div>
       </div>
