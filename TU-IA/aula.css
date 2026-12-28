@@ -1,3 +1,33 @@
+.by-trade {display:inline-block;margin:12px 0;padding:8px 16px;color:var(--cyan);font-weight:650}
+.by-trade:hover {text-decoration:underline}
+#rubros {padding:40px 0 56px;border-top:1px solid var(--line)}
+#rubros h2+p {max-width:780px}
+#rubros details {border-bottom:1px solid var(--line)}
+#rubros summary {
+  display:grid;
+  grid-template-columns: minmax(245px,31%) 1fr auto;
+  align-items:center;
+  gap:12px;
+  padding:22px 10px;
+  cursor:pointer;
+}
+#rubros summary::-webkit-details-marker {display:none}
+#rubros summary strong {font:700 22px Arial;letter-spacing:-.03em}
+#rubros summary span {color:var(--muted)}
+#rubros summary::after {content:"+";font:28px Arial;color:var(--cyan)}
+#rubros details[open] summary::after {content:"−"}
+#rubros details[open] strong, #rubros summary:hover strong {color:var(--cyan)}
+#rubros summary:focus-visible {outline:2px solid var(--cyan)}
+.practice {max-width:820px;padding:0 10px 28px}
+.practice h3 {font-size:20px;margin-top:24px}
+.practice blockquote {user-select:all}
+#rubros .btn {margin-top:28px;white-space:normal;text-align:center}
+@media(max-width:760px){
+  #rubros summary {grid-template-columns:1fr auto;gap:6px;padding:20px 2px}
+  #rubros summary span {grid-column:1}
+  #rubros summary::after {grid-column:2;grid-row:1/3}
+  .practice {padding-inline:0}
+}
 :root {
   --bg: #05091a;
   --cyan: #00e0ff;
