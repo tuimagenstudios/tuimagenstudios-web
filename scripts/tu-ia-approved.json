@@ -1,5 +1,5 @@
 {
-  "TU-IA/aula.css": "e282da9c4d94013c9e6fc9e8b18cf7eec5deff6c37c0b2f7c0a5639b77ab024c",
+  "TU-IA/aula.css": "388b200f00315a47111f8d9c84854b0bc0f7e19461770d75e9502e82de83c46e",
   "TU-IA/index.html": "082d274b6548a47cc74ad022e8b6d1783bbd04a9ac3167991b7bb4b6bc2371cb",
   "TU-IA/peluqueria.html": "cdd2e7ee64f2aa1ef63c387a05724069f5bbf2cc4e921206ea01c4170222865b",
   "TU-IA/recursos/guia-artesanias.pdf": "c7e0c7b19bb08f76a89e09edcdd90261bee077da3e2902a0046f0838d5615914",
@@ -44,6 +44,12 @@
   "TU-IA/recursos/guia-tienda-mascotas.pdf": "ef8369aba2ed396eb5e37df6c2ef58eaf0cfc5833a495ab9b66cf00cef55b91e",
   "TU-IA/recursos/guia-velas.pdf": "4e780f956e98298704faab4fc67c990b98187c371315ca3d997b5b1707c4d240",
   "TU-IA/recursos/guia-viandas.pdf": "4428e7cb322c49dd239f31286fa24891f366175e5b7f062372c7c3e6b988ff3a",
+  "TU-IA/recursos/ia-celu.mp4": "653885f638089d866989f61a0cee1c87ea1beead1ed623de3d52e4635b6d0a9f",
+  "TU-IA/recursos/ia-celu.png": "9fedd50bcba1b418dae0fc602013fbf7e08a2a7f603d57375b9ae4ab34b71f2b",
+  "TU-IA/recursos/ia-compu.mp4": "d891b1804fc7739302959b685a9a6a09c5f80e48e76e6d8d8a8882de8ac02a41",
+  "TU-IA/recursos/ia-compu.png": "b0ec64abc3878f4bfd4669377758e4b6ea8b87f812f88aff070fef1cf8efb7b2",
+  "TU-IA/recursos/ia-es.vtt": "f740361b18301941a91c8bbd69e7163282b80ed04e58e7d4e502ec1e32eddfbc",
+  "TU-IA/recursos/ia-transparente.png": "c2153f77e11087fcb078ae38527fa83bef29791e3700e30cc87fec4405a66d0f",
   "TU-IA/recursos/logo.png": "cd9b496c7a6e7e8e50d817dac49afb71df3003761c831d73f760350182f60a28",
   "TU-IA/recursos/naty.png": "0ce0b222ea7b9a3d283f8d9c1e2d72d07d704ea96d499aed01a2d1492fd4f4ac",
   "TU-IA/recursos/peluqueria.mp4": "d0a2bfbcb9f7e814ea4e754ec244c84bf78fe2e3f0dff69a820416e7e6931e5f",
@@ -95,5 +101,5 @@
   "TU-IA/recursos/web.mp4": "d288c440eefbf4039813c5bd39eef385a9879baa24e5d98a56640a72076c123b",
   "TU-IA/recursos/web.pdf": "cb451d28da7412848120dc7677af88ea3ace86ebc00f7cf5c2c23d611d9840f2",
   "TU-IA/tarjeta.html": "1b570bed87867f8d90456646e4334d8185562d52e60a8cd25d943f230eec08f1",
-  "TU-IA/web.html": "8e2357e859948b795a5758c90594efd3b6673a0b1237aa11b37dccc32688b7dc"
+  "TU-IA/web.html": "994571e9d31978a3103bedb44d35c4d2602ed09f2b2da1d711278836f1b94b3d"
 }

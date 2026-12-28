@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const approved = JSON.parse(readFileSync(new URL('./tu-ia-approved.json', import.meta.url), 'utf8'));
-const allowed = /^TU-IA\/(?:[a-z0-9-]+\.html|aula\.css|recursos\/[a-z0-9-]+\.(?:png|pdf|mp4))$/;
+const allowed = /^TU-IA\/(?:[a-z0-9-]+\.html|aula\.css|recursos\/[a-z0-9-]+\.(?:png|pdf|mp4|vtt))$/;
 
 // Only reviewed files belong in the public classroom. Never refresh hashes at build time.
 export function checkInventory(files) {
@@ -18,7 +18,7 @@ export function checkInventory(files) {
 }
 
 export function classroomFile(file, bytes) {
-  const text = /\.(html|css)$/.test(file);
+  const text = /\.(html|css|vtt)$/.test(file);
   const content = text ? bytes.toString('utf8').replace(/\r\n/g, '\n') : bytes;
   const digest = createHash('sha256').update(content).digest('hex');
   if (digest !== approved[file]) throw new Error('TU-IA integrity check failed: ' + file);

@@ -136,6 +136,13 @@ footer {margin-top:50px;padding:25px 0;border-top:1px solid var(--line);gap:12px
 .return {display:inline-block;margin:26px 0}
 .lesson h1 {font-size:clamp(42px,6vw,72px)}
 video {width:100%;aspect-ratio:16/9;background:#071733;border-radius:14px;display:block}
+#sin-miedo {padding:32px 0;scroll-margin-top:12px}
+#sin-miedo video {margin:24px auto;background:#071733 url("recursos/ia-compu.png") center/contain no-repeat;object-fit:contain}
+#sin-miedo summary {cursor:pointer;color:var(--cyan);font-weight:700;padding:12px 0}
+#sin-miedo blockquote {margin:12px 0;user-select:all;overflow-wrap:anywhere}
+@media(max-width:700px) and (orientation:portrait){
+  #sin-miedo video {aspect-ratio:9/14;max-width:52vh;background-image:url("recursos/ia-celu.png")}
+}
 .resources {margin:20px 0 44px;gap:18px}
 article {padding:24px 0;border-bottom:1px solid var(--line)}
 blockquote {margin:14px 0 0;padding:14px 20px;border-left:3px solid var(--cyan);background:#0b1c39}
