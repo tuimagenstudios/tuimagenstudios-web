@@ -1,7 +1,10 @@
 {
   "TU-IA/aula.css": "388b200f00315a47111f8d9c84854b0bc0f7e19461770d75e9502e82de83c46e",
-  "TU-IA/index.html": "082d274b6548a47cc74ad022e8b6d1783bbd04a9ac3167991b7bb4b6bc2371cb",
+  "TU-IA/index.html": "c927f5bd9c4832e42542c376e959af8dfec74988c9d0c24baa83d6acf2ad24f5",
   "TU-IA/peluqueria.html": "cdd2e7ee64f2aa1ef63c387a05724069f5bbf2cc4e921206ea01c4170222865b",
+  "TU-IA/pro.css": "8664e834fb3e6ddc94634b26cb261b9cf97792e85607c7d736bd9d1af247fc73",
+  "TU-IA/pro.html": "510e97f17b42e0318d46a5746c0f66aad8aa7d7de6d0ac3fc81c6df0d6f68f96",
+  "TU-IA/pro.js": "d8729d5cc7f32302911a99dea2313e775c157a39eea8538ac8a5cb1252974cb9",
   "TU-IA/recursos/guia-artesanias.pdf": "c7e0c7b19bb08f76a89e09edcdd90261bee077da3e2902a0046f0838d5615914",
   "TU-IA/recursos/guia-barberia.pdf": "6c1be03726921fca84a2dd13cbdd5a8e14cbf101337d0a2c90651d727db7213d",
   "TU-IA/recursos/guia-cafeteria.pdf": "c63327be02384bd0321f84d8690eab09ba9db7ad9ffc06ed2abb14b80e53bf5c",
@@ -101,5 +104,5 @@
   "TU-IA/recursos/web.mp4": "d288c440eefbf4039813c5bd39eef385a9879baa24e5d98a56640a72076c123b",
   "TU-IA/recursos/web.pdf": "cb451d28da7412848120dc7677af88ea3ace86ebc00f7cf5c2c23d611d9840f2",
   "TU-IA/tarjeta.html": "1b570bed87867f8d90456646e4334d8185562d52e60a8cd25d943f230eec08f1",
-  "TU-IA/web.html": "994571e9d31978a3103bedb44d35c4d2602ed09f2b2da1d711278836f1b94b3d"
+  "TU-IA/web.html": "b196a83c88f5316c9be46e4277623b377a93186445dd2e488696e78f4e244222"
 }

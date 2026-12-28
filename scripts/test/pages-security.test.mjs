@@ -67,10 +67,21 @@ test('pages with analytics initialize local consent before other scripts and per
     const html = readFileSync(path.join(output, file), 'utf8');
     if (file.split(path.sep)[0] === 'TU-IA') {
       const policy = policyFrom(html);
-      for (const directive of ['default-src', 'script-src', 'connect-src', 'frame-src', 'form-action', 'object-src', 'base-uri']) {
+      for (const directive of ['default-src', 'connect-src', 'frame-src', 'form-action', 'object-src', 'base-uri']) {
         assert.ok(policy.split('; ').includes(directive + " 'none'"), file);
       }
-      assert.doesNotMatch(html, /<script|ads-measurement|<iframe|<form|<base\b/i);
+      assert.doesNotMatch(html, /ads-measurement|<iframe|<form|<base\b/i);
+      if (path.basename(file) === 'pro.html') {
+        const js = readFileSync(path.join(output, 'TU-IA/pro.js'));
+        const hash = 'sha256-' + crypto.createHash('sha256').update(js).digest('base64');
+        assert.ok(policy.split('; ').includes("script-src '" + hash + "'"));
+        assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
+        assert.equal((html.match(/<script/gi) || []).length, 1);
+        assert.ok(html.includes('<script defer src="pro.js" integrity="' + hash + '"></script>'));
+      } else {
+        assert.ok(policy.split('; ').includes("script-src 'none'"));
+        assert.doesNotMatch(html, /<script/i);
+      }
       assert.ok(html.indexOf('Content-Security-Policy') < html.indexOf('<link'));
       continue;
     }

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Estudio de páginas · TU-IA PRO</title>
+<link rel="icon" href="recursos/logo.png">
+<link rel="stylesheet" href="pro.css">
+<script defer src="pro.js"></script>
+</head>
+<body>
+<header><nav><a href="index.html#pro"><img width="44" height="44" alt="" src="recursos/logo.png">TU-IA <b>PRO</b></a><a href="web.html">Ver la clase</a><a href="#servicios">Servicios del estudio</a></nav></header>
+<main>
+<section id="gallery">
+<div class="kicker">TALLER DE DISEÑO &nbsp; / &nbsp; 01 &nbsp; ELEGÍ</div>
+<h1>Tu negocio, en una página<span>.</span></h1>
+<p>Elegí un diseño, cambiale los textos y sumá tu foto. Los nombres y las propuestas son ejemplos.</p>
+<div class="tools"><label>Buscá tu rubro<select id="trade"></select></label>
+<button id="open">Abrir proyecto guardado</button></div>
+<div class="cards" id="cards"></div>
+</section>
+<section hidden id="studio">
+<button id="back">← Volver a los modelos</button>
+<div class="work">
+<div class="fields">
+<div class="kicker">02 &nbsp; PERSONALIZÁ</div>
+<h2 id="editing">Tu contenido</h2>
+<a class="jump" href="#view">Ir a la vista previa ↓</a>
+<p id="guide"></p>
+<div id="inputs"></div>
+<label>Combinación de colores<select id="color"><option>Terracota y lino</option><option>Lima y tinta</option><option>Rosa y ciruela</option><option>Mar y espuma</option><option>Ocre y bosque</option><option>Lavanda y noche</option></select></label>
+<label>Foto propia · JPG, PNG o WebP hasta 5 MB<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
+<button id="remove" hidden>Quitar foto</button>
+<details><summary>¿Qué le pido a la IA?</summary><p id="prompt"></p></details>
+</div>
+<div class="result" id="view">
+<a class="jump" href="#editing">↑ Seguir editando</a>
+<div class="switch"><b>Vista previa</b><button aria-pressed="true" id="wide">Web</button><button aria-pressed="false" id="narrow">Celular</button></div>
+<div id="preview"></div>
+<div class="actions"><button id="save">Guardar proyecto</button><button class="primary" id="download">Descargar web ↓</button></div>
+<p>Guardá el proyecto para seguir editando. La web es un archivo HTML independiente. Abrilo, revisá el contacto y subilo a tu alojamiento para compartirlo en internet.</p>
+</div>
+</div>
+</section>
+<input id="project" hidden type="file" accept=".json">
+<p id="notice" role="status"></p>
+<section id="servicios">
+<div class="kicker">TUIMAGEN STUDIOS &nbsp; / &nbsp; SERVICIOS A MEDIDA</div>
+<h2>¿Querés que lo hagamos por vos?</h2>
+<div class="services">
+<article><h3>Diseño web a medida</h3><p>Diseñamos la web con tu marca. Contanos si necesitás varias páginas, un catálogo, reservas o una tienda para definir el alcance y el presupuesto.</p><a href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20cotizar%20una%20web%20a%20medida." target="_blank" rel="noopener noreferrer">Cotizar mi web ↗</a></article>
+<article><h3>Bot de WhatsApp Business</h3><p>Planificamos respuestas a preguntas frecuentes, consultas de turnos y el paso a una persona de tu equipo mediante la plataforma de WhatsApp Business de Meta.</p><a href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20cotizar%20un%20bot%20para%20WhatsApp%20Business%20de%20Meta." target="_blank" rel="noopener noreferrer">Consultar por el bot ↗</a></article>
+</div>
+<p>Los servicios se cotizan por separado. El botón de WhatsApp de tu plantilla abre una conversación manual.</p>
+</section>
+</main>
+<footer>TU-IA · Tuimagenstudios &nbsp; / &nbsp; Tus cambios quedan en esta pestaña hasta que guardes el proyecto.</footer>
+</body></html>
