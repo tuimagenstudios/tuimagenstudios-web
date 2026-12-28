@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const approved = JSON.parse(readFileSync(new URL('./tu-ia-approved.json', import.meta.url), 'utf8'));
-const allowed = /^TU-IA\/(?:[a-z0-9-]+\.html|aula\.css|pro\.css|recursos\/[a-z0-9-]+\.(?:png|pdf|mp4|vtt))$/;
+const allowed = /^TU-IA\/(?:[a-z0-9-]+\.html|aula\.css|pro\.css|acceso\.(?:css|js)|recursos\/[a-z0-9-]+\.(?:png|pdf|mp4|vtt))$/;
 
 // Only reviewed files belong in the public classroom. Never refresh hashes at build time.
 export function checkInventory(files) {
@@ -18,12 +18,19 @@ export function checkInventory(files) {
 }
 
 export function classroomFile(file, bytes) {
-  const text = /\.(html|css|vtt)$/.test(file);
+  const text = /\.(html|css|js|vtt)$/.test(file);
   const content = text ? bytes.toString('utf8').replace(/\r\n/g, '\n') : bytes;
   const digest = createHash('sha256').update(content).digest('hex');
   if (digest !== approved[file]) throw new Error('TU-IA integrity check failed: ' + file);
   if (!file.endsWith('.html')) return content;
 
+  if (file === 'TU-IA/acceso.html') {
+    const sri = 'sha256-' + Buffer.from(approved['TU-IA/acceso.js'], 'hex').toString('base64');
+    if (!content.includes('integrity="' + sri + '"') || !content.includes("script-src '" + sri + "'")) {
+      throw new Error('Invalid TU-IA login script pin');
+    }
+    return content;
+  }
   const policy = [
     "default-src 'none'", "script-src 'none'", "style-src 'self'",
     "img-src 'self'", "media-src 'self'", "connect-src 'none'",
