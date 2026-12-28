@@ -3,48 +3,284 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Estudio de páginas · TU-IA PRO</title>
+<title>Galería de modelos · TU-IA PRO</title>
 <link rel="icon" href="recursos/logo.png">
-<link rel="stylesheet" href="pro.css">
-<script defer src="pro.js"></script>
+<link rel="stylesheet" href="pro.css?v=2">
 </head>
 <body>
 <header><nav><a href="index.html#pro"><img width="44" height="44" alt="" src="recursos/logo.png">TU-IA <b>PRO</b></a><a href="web.html">Ver la clase</a><a href="#servicios">Servicios del estudio</a></nav></header>
 <main>
-<section id="gallery">
-<div class="kicker">TALLER DE DISEÑO &nbsp; / &nbsp; 01 &nbsp; ELEGÍ</div>
+<section>
+<div class="kicker">TALLER PRO &nbsp; / &nbsp; GALERÍA DE MUESTRA</div>
 <h1>Tu negocio, en una página<span>.</span></h1>
-<p>Elegí un diseño, cambiale los textos y sumá tu foto. Los nombres y las propuestas son ejemplos.</p>
-<div class="tools"><label>Buscá tu rubro<select id="trade"></select></label>
-<button id="open">Abrir proyecto guardado</button></div>
-<div class="cards" id="cards"></div>
+<p>Explorá 126 ejemplos en 42 rubros. Con una membresía activa podés editar los textos, sumar tu foto y descargar tu propia web.</p>
+<a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a>
+<p>La inscripción es por consulta. El estudio te confirma la disponibilidad y los pasos para ingresar.</p></section><section id="rubros"><h2>Elegí tu rubro</h2>
+<h3>Belleza y bienestar</h3><div class="links">
+<a href="#peluqueria">Peluquería</a>
+<a href="#podologia">Podología</a>
+<a href="#manicura">Manicura y uñas</a>
+<a href="#pestanas">Pestañas y cejas</a>
+<a href="#maquillaje">Maquillaje</a>
+<a href="#barberia">Barbería</a>
+<a href="#masajes">Masajes</a>
+<a href="#estetica-facial">Estética facial</a>
+<a href="#depilacion">Depilación</a>
+</div>
+<h3>Gastronomía</h3><div class="links">
+<a href="#reposteria">Repostería</a>
+<a href="#comidas-caseras">Comidas caseras</a>
+<a href="#panaderia">Panadería</a>
+<a href="#catering">Catering</a>
+<a href="#pizzeria">Pizzería</a>
+<a href="#cafeteria">Cafetería</a>
+<a href="#viandas">Viandas saludables</a>
+</div>
+<h3>Servicios y comercios</h3><div class="links">
+<a href="#limpieza">Limpieza a domicilio</a>
+<a href="#cerrajeria">Cerrajería</a>
+<a href="#electricidad">Electricidad</a>
+<a href="#plomeria">Plomería</a>
+<a href="#jardineria">Jardinería</a>
+<a href="#lavadero">Lavadero de autos</a>
+<a href="#celulares">Reparación de celulares</a>
+</div>
+<h3>Creatividad</h3><div class="links">
+<a href="#artesanias">Artesanías</a>
+<a href="#crochet">Tejidos y crochet</a>
+<a href="#velas">Velas aromáticas</a>
+<a href="#sublimacion">Sublimación</a>
+<a href="#decoracion">Decoración de eventos</a>
+<a href="#costura">Costura y arreglos</a>
+</div>
+<h3>Ventas</h3><div class="links">
+<a href="#indumentaria">Ropa y accesorios</a>
+<a href="#perfumeria">Perfumería</a>
+<a href="#cosmetica">Cosmética</a>
+<a href="#regalos">Regalos personalizados</a>
+<a href="#floristeria">Floristería</a>
+<a href="#tienda-mascotas">Tienda de mascotas</a>
+<a href="#calzado">Venta de calzado</a>
+</div>
+<h3>Profesionales</h3><div class="links">
+<a href="#fotografia">Fotografía</a>
+<a href="#inmobiliarias">Inmobiliarias</a>
+<a href="#clases">Profesores particulares</a>
+<a href="#entrenadores">Entrenadores personales</a>
+<a href="#paseadores">Paseadores de perros</a>
+<a href="#eventos">Organización de eventos</a>
+</div>
 </section>
-<section hidden id="studio">
-<button id="back">← Volver a los modelos</button>
-<div class="work">
-<div class="fields">
-<div class="kicker">02 &nbsp; PERSONALIZÁ</div>
-<h2 id="editing">Tu contenido</h2>
-<a class="jump" href="#view">Ir a la vista previa ↓</a>
-<p id="guide"></p>
-<div id="inputs"></div>
-<label>Combinación de colores<select id="color"><option>Terracota y lino</option><option>Lima y tinta</option><option>Rosa y ciruela</option><option>Mar y espuma</option><option>Ocre y bosque</option><option>Lavanda y noche</option></select></label>
-<label>Foto propia · JPG, PNG o WebP hasta 5 MB<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
-<button id="remove" hidden>Quitar foto</button>
-<details><summary>¿Qué le pido a la IA?</summary><p id="prompt"></p></details>
-</div>
-<div class="result" id="view">
-<a class="jump" href="#editing">↑ Seguir editando</a>
-<div class="switch"><b>Vista previa</b><button aria-pressed="true" id="wide">Web</button><button aria-pressed="false" id="narrow">Celular</button></div>
-<div id="preview"></div>
-<div class="actions"><button id="save">Guardar proyecto</button><button class="primary" id="download">Descargar web ↓</button></div>
-<p>Guardá el proyecto para seguir editando. La web es un archivo HTML independiente. Abrilo, revisá el contacto y subilo a tu alojamiento para compartirlo en internet.</p>
-</div>
-</div>
-</section>
-<input id="project" hidden type="file" accept=".json">
-<p id="notice" role="status"></p>
+<section class="collection" id="peluqueria"><a href="#rubros">Todos los rubros ↑</a><h2>Peluquería</h2><div class="cards">
+<article><a href="recursos/vista-peluqueria-0.png" target="_blank" rel="noopener"><img src="recursos/vista-peluqueria-0.png" alt="Ampliar la muestra de Un corte a tu ritmo" loading="lazy"><div class="text">Un corte a tu ritmo ↗</div></a></article>
+<article><a href="recursos/vista-peluqueria-1.png" target="_blank" rel="noopener"><img src="recursos/vista-peluqueria-1.png" alt="Ampliar la muestra de Corte, brillo y peinado" loading="lazy"><div class="text">Corte, brillo y peinado ↗</div></a></article>
+<article><a href="recursos/vista-peluqueria-2.png" target="_blank" rel="noopener"><img src="recursos/vista-peluqueria-2.png" alt="Ampliar la muestra de Peinados de novia" loading="lazy"><div class="text">Peinados de novia ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="podologia"><a href="#rubros">Todos los rubros ↑</a><h2>Podología</h2><div class="cards">
+<article><a href="recursos/vista-podologia-0.png" target="_blank" rel="noopener"><img src="recursos/vista-podologia-0.png" alt="Ampliar la muestra de Tu primera consulta" loading="lazy"><div class="text">Tu primera consulta ↗</div></a></article>
+<article><a href="recursos/vista-podologia-1.png" target="_blank" rel="noopener"><img src="recursos/vista-podologia-1.png" alt="Ampliar la muestra de Atención de pies" loading="lazy"><div class="text">Atención de pies ↗</div></a></article>
+<article><a href="recursos/vista-podologia-2.png" target="_blank" rel="noopener"><img src="recursos/vista-podologia-2.png" alt="Ampliar la muestra de Consulta en casa" loading="lazy"><div class="text">Consulta en casa ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="manicura"><a href="#rubros">Todos los rubros ↑</a><h2>Manicura y uñas</h2><div class="cards">
+<article><a href="recursos/vista-manicura-0.png" target="_blank" rel="noopener"><img src="recursos/vista-manicura-0.png" alt="Ampliar la muestra de Tu próximo esmaltado" loading="lazy"><div class="text">Tu próximo esmaltado ↗</div></a></article>
+<article><a href="recursos/vista-manicura-1.png" target="_blank" rel="noopener"><img src="recursos/vista-manicura-1.png" alt="Ampliar la muestra de Elegí tu acabado" loading="lazy"><div class="text">Elegí tu acabado ↗</div></a></article>
+<article><a href="recursos/vista-manicura-2.png" target="_blank" rel="noopener"><img src="recursos/vista-manicura-2.png" alt="Ampliar la muestra de Uñas para tu fiesta" loading="lazy"><div class="text">Uñas para tu fiesta ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="pestanas"><a href="#rubros">Todos los rubros ↑</a><h2>Pestañas y cejas</h2><div class="cards">
+<article><a href="recursos/vista-pestanas-0.png" target="_blank" rel="noopener"><img src="recursos/vista-pestanas-0.png" alt="Ampliar la muestra de Cejas con personalidad" loading="lazy"><div class="text">Cejas con personalidad ↗</div></a></article>
+<article><a href="recursos/vista-pestanas-1.png" target="_blank" rel="noopener"><img src="recursos/vista-pestanas-1.png" alt="Ampliar la muestra de Diseñá tu mirada" loading="lazy"><div class="text">Diseñá tu mirada ↗</div></a></article>
+<article><a href="recursos/vista-pestanas-2.png" target="_blank" rel="noopener"><img src="recursos/vista-pestanas-2.png" alt="Ampliar la muestra de Un perfilado en pareja" loading="lazy"><div class="text">Un perfilado en pareja ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="maquillaje"><a href="#rubros">Todos los rubros ↑</a><h2>Maquillaje</h2><div class="cards">
+<article><a href="recursos/vista-maquillaje-0.png" target="_blank" rel="noopener"><img src="recursos/vista-maquillaje-0.png" alt="Ampliar la muestra de Maquillaje social" loading="lazy"><div class="text">Maquillaje social ↗</div></a></article>
+<article><a href="recursos/vista-maquillaje-1.png" target="_blank" rel="noopener"><img src="recursos/vista-maquillaje-1.png" alt="Ampliar la muestra de Del día a la noche" loading="lazy"><div class="text">Del día a la noche ↗</div></a></article>
+<article><a href="recursos/vista-maquillaje-2.png" target="_blank" rel="noopener"><img src="recursos/vista-maquillaje-2.png" alt="Ampliar la muestra de Aprendé a maquillarte" loading="lazy"><div class="text">Aprendé a maquillarte ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="barberia"><a href="#rubros">Todos los rubros ↑</a><h2>Barbería</h2><div class="cards">
+<article><a href="recursos/vista-barberia-0.png" target="_blank" rel="noopener"><img src="recursos/vista-barberia-0.png" alt="Ampliar la muestra de Tu corte de siempre" loading="lazy"><div class="text">Tu corte de siempre ↗</div></a></article>
+<article><a href="recursos/vista-barberia-1.png" target="_blank" rel="noopener"><img src="recursos/vista-barberia-1.png" alt="Ampliar la muestra de Corte, barba y más" loading="lazy"><div class="text">Corte, barba y más ↗</div></a></article>
+<article><a href="recursos/vista-barberia-2.png" target="_blank" rel="noopener"><img src="recursos/vista-barberia-2.png" alt="Ampliar la muestra de El ritual del novio" loading="lazy"><div class="text">El ritual del novio ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="masajes"><a href="#rubros">Todos los rubros ↑</a><h2>Masajes</h2><div class="cards">
+<article><a href="recursos/vista-masajes-0.png" target="_blank" rel="noopener"><img src="recursos/vista-masajes-0.png" alt="Ampliar la muestra de Un rato para vos" loading="lazy"><div class="text">Un rato para vos ↗</div></a></article>
+<article><a href="recursos/vista-masajes-1.png" target="_blank" rel="noopener"><img src="recursos/vista-masajes-1.png" alt="Ampliar la muestra de Elegí tu pausa" loading="lazy"><div class="text">Elegí tu pausa ↗</div></a></article>
+<article><a href="recursos/vista-masajes-2.png" target="_blank" rel="noopener"><img src="recursos/vista-masajes-2.png" alt="Ampliar la muestra de Regalá una sesión" loading="lazy"><div class="text">Regalá una sesión ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="estetica-facial"><a href="#rubros">Todos los rubros ↑</a><h2>Estética facial</h2><div class="cards">
+<article><a href="recursos/vista-estetica-facial-0.png" target="_blank" rel="noopener"><img src="recursos/vista-estetica-facial-0.png" alt="Ampliar la muestra de Tu momento facial" loading="lazy"><div class="text">Tu momento facial ↗</div></a></article>
+<article><a href="recursos/vista-estetica-facial-1.png" target="_blank" rel="noopener"><img src="recursos/vista-estetica-facial-1.png" alt="Ampliar la muestra de Rituales de cuidado" loading="lazy"><div class="text">Rituales de cuidado ↗</div></a></article>
+<article><a href="recursos/vista-estetica-facial-2.png" target="_blank" rel="noopener"><img src="recursos/vista-estetica-facial-2.png" alt="Ampliar la muestra de Una tarde entre amigas" loading="lazy"><div class="text">Una tarde entre amigas ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="depilacion"><a href="#rubros">Todos los rubros ↑</a><h2>Depilación</h2><div class="cards">
+<article><a href="recursos/vista-depilacion-0.png" target="_blank" rel="noopener"><img src="recursos/vista-depilacion-0.png" alt="Ampliar la muestra de Elegí tu turno" loading="lazy"><div class="text">Elegí tu turno ↗</div></a></article>
+<article><a href="recursos/vista-depilacion-1.png" target="_blank" rel="noopener"><img src="recursos/vista-depilacion-1.png" alt="Ampliar la muestra de Servicios por zona" loading="lazy"><div class="text">Servicios por zona ↗</div></a></article>
+<article><a href="recursos/vista-depilacion-2.png" target="_blank" rel="noopener"><img src="recursos/vista-depilacion-2.png" alt="Ampliar la muestra de Armá tu combinación" loading="lazy"><div class="text">Armá tu combinación ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="reposteria"><a href="#rubros">Todos los rubros ↑</a><h2>Repostería</h2><div class="cards">
+<article><a href="recursos/vista-reposteria-0.png" target="_blank" rel="noopener"><img src="recursos/vista-reposteria-0.png" alt="Ampliar la muestra de Tu torta de chocolate" loading="lazy"><div class="text">Tu torta de chocolate ↗</div></a></article>
+<article><a href="recursos/vista-reposteria-1.png" target="_blank" rel="noopener"><img src="recursos/vista-reposteria-1.png" alt="Ampliar la muestra de Dulces de vitrina" loading="lazy"><div class="text">Dulces de vitrina ↗</div></a></article>
+<article><a href="recursos/vista-reposteria-2.png" target="_blank" rel="noopener"><img src="recursos/vista-reposteria-2.png" alt="Ampliar la muestra de Mesa dulce a medida" loading="lazy"><div class="text">Mesa dulce a medida ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="comidas-caseras"><a href="#rubros">Todos los rubros ↑</a><h2>Comidas caseras</h2><div class="cards">
+<article><a href="recursos/vista-comidas-caseras-0.png" target="_blank" rel="noopener"><img src="recursos/vista-comidas-caseras-0.png" alt="Ampliar la muestra de El plato de hoy" loading="lazy"><div class="text">El plato de hoy ↗</div></a></article>
+<article><a href="recursos/vista-comidas-caseras-1.png" target="_blank" rel="noopener"><img src="recursos/vista-comidas-caseras-1.png" alt="Ampliar la muestra de Cocina de barrio" loading="lazy"><div class="text">Cocina de barrio ↗</div></a></article>
+<article><a href="recursos/vista-comidas-caseras-2.png" target="_blank" rel="noopener"><img src="recursos/vista-comidas-caseras-2.png" alt="Ampliar la muestra de Un domingo en familia" loading="lazy"><div class="text">Un domingo en familia ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="panaderia"><a href="#rubros">Todos los rubros ↑</a><h2>Panadería</h2><div class="cards">
+<article><a href="recursos/vista-panaderia-0.png" target="_blank" rel="noopener"><img src="recursos/vista-panaderia-0.png" alt="Ampliar la muestra de Reservá tu hogaza" loading="lazy"><div class="text">Reservá tu hogaza ↗</div></a></article>
+<article><a href="recursos/vista-panaderia-1.png" target="_blank" rel="noopener"><img src="recursos/vista-panaderia-1.png" alt="Ampliar la muestra de Recién horneados" loading="lazy"><div class="text">Recién horneados ↗</div></a></article>
+<article><a href="recursos/vista-panaderia-2.png" target="_blank" rel="noopener"><img src="recursos/vista-panaderia-2.png" alt="Ampliar la muestra de Desayunos de oficina" loading="lazy"><div class="text">Desayunos de oficina ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="catering"><a href="#rubros">Todos los rubros ↑</a><h2>Catering</h2><div class="cards">
+<article><a href="recursos/vista-catering-0.png" target="_blank" rel="noopener"><img src="recursos/vista-catering-0.png" alt="Ampliar la muestra de Tu próxima recepción" loading="lazy"><div class="text">Tu próxima recepción ↗</div></a></article>
+<article><a href="recursos/vista-catering-1.png" target="_blank" rel="noopener"><img src="recursos/vista-catering-1.png" alt="Ampliar la muestra de Menús para compartir" loading="lazy"><div class="text">Menús para compartir ↗</div></a></article>
+<article><a href="recursos/vista-catering-2.png" target="_blank" rel="noopener"><img src="recursos/vista-catering-2.png" alt="Ampliar la muestra de Una boda al aire libre" loading="lazy"><div class="text">Una boda al aire libre ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="pizzeria"><a href="#rubros">Todos los rubros ↑</a><h2>Pizzería</h2><div class="cards">
+<article><a href="recursos/vista-pizzeria-0.png" target="_blank" rel="noopener"><img src="recursos/vista-pizzeria-0.png" alt="Ampliar la muestra de Pizza para esta noche" loading="lazy"><div class="text">Pizza para esta noche ↗</div></a></article>
+<article><a href="recursos/vista-pizzeria-1.png" target="_blank" rel="noopener"><img src="recursos/vista-pizzeria-1.png" alt="Ampliar la muestra de Las de la casa" loading="lazy"><div class="text">Las de la casa ↗</div></a></article>
+<article><a href="recursos/vista-pizzeria-2.png" target="_blank" rel="noopener"><img src="recursos/vista-pizzeria-2.png" alt="Ampliar la muestra de Pizza libre en tu fiesta" loading="lazy"><div class="text">Pizza libre en tu fiesta ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="cafeteria"><a href="#rubros">Todos los rubros ↑</a><h2>Cafetería</h2><div class="cards">
+<article><a href="recursos/vista-cafeteria-0.png" target="_blank" rel="noopener"><img src="recursos/vista-cafeteria-0.png" alt="Ampliar la muestra de Tu café para llevar" loading="lazy"><div class="text">Tu café para llevar ↗</div></a></article>
+<article><a href="recursos/vista-cafeteria-1.png" target="_blank" rel="noopener"><img src="recursos/vista-cafeteria-1.png" alt="Ampliar la muestra de La barra de café" loading="lazy"><div class="text">La barra de café ↗</div></a></article>
+<article><a href="recursos/vista-cafeteria-2.png" target="_blank" rel="noopener"><img src="recursos/vista-cafeteria-2.png" alt="Ampliar la muestra de Cata de café de origen" loading="lazy"><div class="text">Cata de café de origen ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="viandas"><a href="#rubros">Todos los rubros ↑</a><h2>Viandas saludables</h2><div class="cards">
+<article><a href="recursos/vista-viandas-0.png" target="_blank" rel="noopener"><img src="recursos/vista-viandas-0.png" alt="Ampliar la muestra de Resolvé tu almuerzo" loading="lazy"><div class="text">Resolvé tu almuerzo ↗</div></a></article>
+<article><a href="recursos/vista-viandas-1.png" target="_blank" rel="noopener"><img src="recursos/vista-viandas-1.png" alt="Ampliar la muestra de Menú de la semana" loading="lazy"><div class="text">Menú de la semana ↗</div></a></article>
+<article><a href="recursos/vista-viandas-2.png" target="_blank" rel="noopener"><img src="recursos/vista-viandas-2.png" alt="Ampliar la muestra de Un plan para tu equipo" loading="lazy"><div class="text">Un plan para tu equipo ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="limpieza"><a href="#rubros">Todos los rubros ↑</a><h2>Limpieza a domicilio</h2><div class="cards">
+<article><a href="recursos/vista-limpieza-0.png" target="_blank" rel="noopener"><img src="recursos/vista-limpieza-0.png" alt="Ampliar la muestra de Tu casa en orden" loading="lazy"><div class="text">Tu casa en orden ↗</div></a></article>
+<article><a href="recursos/vista-limpieza-1.png" target="_blank" rel="noopener"><img src="recursos/vista-limpieza-1.png" alt="Ampliar la muestra de Limpieza por ambiente" loading="lazy"><div class="text">Limpieza por ambiente ↗</div></a></article>
+<article><a href="recursos/vista-limpieza-2.png" target="_blank" rel="noopener"><img src="recursos/vista-limpieza-2.png" alt="Ampliar la muestra de Antes de mudarte" loading="lazy"><div class="text">Antes de mudarte ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="cerrajeria"><a href="#rubros">Todos los rubros ↑</a><h2>Cerrajería</h2><div class="cards">
+<article><a href="recursos/vista-cerrajeria-0.png" target="_blank" rel="noopener"><img src="recursos/vista-cerrajeria-0.png" alt="Ampliar la muestra de Cambio de cerradura" loading="lazy"><div class="text">Cambio de cerradura ↗</div></a></article>
+<article><a href="recursos/vista-cerrajeria-1.png" target="_blank" rel="noopener"><img src="recursos/vista-cerrajeria-1.png" alt="Ampliar la muestra de Servicios de cerrajería" loading="lazy"><div class="text">Servicios de cerrajería ↗</div></a></article>
+<article><a href="recursos/vista-cerrajeria-2.png" target="_blank" rel="noopener"><img src="recursos/vista-cerrajeria-2.png" alt="Ampliar la muestra de Llaves para tu local" loading="lazy"><div class="text">Llaves para tu local ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="electricidad"><a href="#rubros">Todos los rubros ↑</a><h2>Electricidad</h2><div class="cards">
+<article><a href="recursos/vista-electricidad-0.png" target="_blank" rel="noopener"><img src="recursos/vista-electricidad-0.png" alt="Ampliar la muestra de Coordiná una visita" loading="lazy"><div class="text">Coordiná una visita ↗</div></a></article>
+<article><a href="recursos/vista-electricidad-1.png" target="_blank" rel="noopener"><img src="recursos/vista-electricidad-1.png" alt="Ampliar la muestra de Electricidad del hogar" loading="lazy"><div class="text">Electricidad del hogar ↗</div></a></article>
+<article><a href="recursos/vista-electricidad-2.png" target="_blank" rel="noopener"><img src="recursos/vista-electricidad-2.png" alt="Ampliar la muestra de Iluminá tu comercio" loading="lazy"><div class="text">Iluminá tu comercio ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="plomeria"><a href="#rubros">Todos los rubros ↑</a><h2>Plomería</h2><div class="cards">
+<article><a href="recursos/vista-plomeria-0.png" target="_blank" rel="noopener"><img src="recursos/vista-plomeria-0.png" alt="Ampliar la muestra de Una visita a tiempo" loading="lazy"><div class="text">Una visita a tiempo ↗</div></a></article>
+<article><a href="recursos/vista-plomeria-1.png" target="_blank" rel="noopener"><img src="recursos/vista-plomeria-1.png" alt="Ampliar la muestra de Agua y grifería" loading="lazy"><div class="text">Agua y grifería ↗</div></a></article>
+<article><a href="recursos/vista-plomeria-2.png" target="_blank" rel="noopener"><img src="recursos/vista-plomeria-2.png" alt="Ampliar la muestra de Renová tu cocina" loading="lazy"><div class="text">Renová tu cocina ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="jardineria"><a href="#rubros">Todos los rubros ↑</a><h2>Jardinería</h2><div class="cards">
+<article><a href="recursos/vista-jardineria-0.png" target="_blank" rel="noopener"><img src="recursos/vista-jardineria-0.png" alt="Ampliar la muestra de Cuidado de tu jardín" loading="lazy"><div class="text">Cuidado de tu jardín ↗</div></a></article>
+<article><a href="recursos/vista-jardineria-1.png" target="_blank" rel="noopener"><img src="recursos/vista-jardineria-1.png" alt="Ampliar la muestra de Trabajos de temporada" loading="lazy"><div class="text">Trabajos de temporada ↗</div></a></article>
+<article><a href="recursos/vista-jardineria-2.png" target="_blank" rel="noopener"><img src="recursos/vista-jardineria-2.png" alt="Ampliar la muestra de Un balcón verde" loading="lazy"><div class="text">Un balcón verde ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="lavadero"><a href="#rubros">Todos los rubros ↑</a><h2>Lavadero de autos</h2><div class="cards">
+<article><a href="recursos/vista-lavadero-0.png" target="_blank" rel="noopener"><img src="recursos/vista-lavadero-0.png" alt="Ampliar la muestra de Tu próximo lavado" loading="lazy"><div class="text">Tu próximo lavado ↗</div></a></article>
+<article><a href="recursos/vista-lavadero-1.png" target="_blank" rel="noopener"><img src="recursos/vista-lavadero-1.png" alt="Ampliar la muestra de Opciones de lavado" loading="lazy"><div class="text">Opciones de lavado ↗</div></a></article>
+<article><a href="recursos/vista-lavadero-2.png" target="_blank" rel="noopener"><img src="recursos/vista-lavadero-2.png" alt="Ampliar la muestra de Flotas de trabajo" loading="lazy"><div class="text">Flotas de trabajo ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="celulares"><a href="#rubros">Todos los rubros ↑</a><h2>Reparación de celulares</h2><div class="cards">
+<article><a href="recursos/vista-celulares-0.png" target="_blank" rel="noopener"><img src="recursos/vista-celulares-0.png" alt="Ampliar la muestra de Revisamos tu celular" loading="lazy"><div class="text">Revisamos tu celular ↗</div></a></article>
+<article><a href="recursos/vista-celulares-1.png" target="_blank" rel="noopener"><img src="recursos/vista-celulares-1.png" alt="Ampliar la muestra de Taller móvil" loading="lazy"><div class="text">Taller móvil ↗</div></a></article>
+<article><a href="recursos/vista-celulares-2.png" target="_blank" rel="noopener"><img src="recursos/vista-celulares-2.png" alt="Ampliar la muestra de Equipos de tu empresa" loading="lazy"><div class="text">Equipos de tu empresa ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="artesanias"><a href="#rubros">Todos los rubros ↑</a><h2>Artesanías</h2><div class="cards">
+<article><a href="recursos/vista-artesanias-0.png" target="_blank" rel="noopener"><img src="recursos/vista-artesanias-0.png" alt="Ampliar la muestra de Piezas hechas a mano" loading="lazy"><div class="text">Piezas hechas a mano ↗</div></a></article>
+<article><a href="recursos/vista-artesanias-1.png" target="_blank" rel="noopener"><img src="recursos/vista-artesanias-1.png" alt="Ampliar la muestra de Objetos del taller" loading="lazy"><div class="text">Objetos del taller ↗</div></a></article>
+<article><a href="recursos/vista-artesanias-2.png" target="_blank" rel="noopener"><img src="recursos/vista-artesanias-2.png" alt="Ampliar la muestra de Recuerdos de tu fiesta" loading="lazy"><div class="text">Recuerdos de tu fiesta ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="crochet"><a href="#rubros">Todos los rubros ↑</a><h2>Tejidos y crochet</h2><div class="cards">
+<article><a href="recursos/vista-crochet-0.png" target="_blank" rel="noopener"><img src="recursos/vista-crochet-0.png" alt="Ampliar la muestra de Un tejido para vos" loading="lazy"><div class="text">Un tejido para vos ↗</div></a></article>
+<article><a href="recursos/vista-crochet-1.png" target="_blank" rel="noopener"><img src="recursos/vista-crochet-1.png" alt="Ampliar la muestra de Tejidos del taller" loading="lazy"><div class="text">Tejidos del taller ↗</div></a></article>
+<article><a href="recursos/vista-crochet-2.png" target="_blank" rel="noopener"><img src="recursos/vista-crochet-2.png" alt="Ampliar la muestra de Tu primer amigurumi" loading="lazy"><div class="text">Tu primer amigurumi ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="velas"><a href="#rubros">Todos los rubros ↑</a><h2>Velas aromáticas</h2><div class="cards">
+<article><a href="recursos/vista-velas-0.png" target="_blank" rel="noopener"><img src="recursos/vista-velas-0.png" alt="Ampliar la muestra de Tu aroma favorito" loading="lazy"><div class="text">Tu aroma favorito ↗</div></a></article>
+<article><a href="recursos/vista-velas-1.png" target="_blank" rel="noopener"><img src="recursos/vista-velas-1.png" alt="Ampliar la muestra de Colección de aromas" loading="lazy"><div class="text">Colección de aromas ↗</div></a></article>
+<article><a href="recursos/vista-velas-2.png" target="_blank" rel="noopener"><img src="recursos/vista-velas-2.png" alt="Ampliar la muestra de Velas para tu boda" loading="lazy"><div class="text">Velas para tu boda ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="sublimacion"><a href="#rubros">Todos los rubros ↑</a><h2>Sublimación</h2><div class="cards">
+<article><a href="recursos/vista-sublimacion-0.png" target="_blank" rel="noopener"><img src="recursos/vista-sublimacion-0.png" alt="Ampliar la muestra de Una taza con tu idea" loading="lazy"><div class="text">Una taza con tu idea ↗</div></a></article>
+<article><a href="recursos/vista-sublimacion-1.png" target="_blank" rel="noopener"><img src="recursos/vista-sublimacion-1.png" alt="Ampliar la muestra de Objetos estampados" loading="lazy"><div class="text">Objetos estampados ↗</div></a></article>
+<article><a href="recursos/vista-sublimacion-2.png" target="_blank" rel="noopener"><img src="recursos/vista-sublimacion-2.png" alt="Ampliar la muestra de Un kit para tu marca" loading="lazy"><div class="text">Un kit para tu marca ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="decoracion"><a href="#rubros">Todos los rubros ↑</a><h2>Decoración de eventos</h2><div class="cards">
+<article><a href="recursos/vista-decoracion-0.png" target="_blank" rel="noopener"><img src="recursos/vista-decoracion-0.png" alt="Ampliar la muestra de Tu rincón de fotos" loading="lazy"><div class="text">Tu rincón de fotos ↗</div></a></article>
+<article><a href="recursos/vista-decoracion-1.png" target="_blank" rel="noopener"><img src="recursos/vista-decoracion-1.png" alt="Ampliar la muestra de Ambientes de fiesta" loading="lazy"><div class="text">Ambientes de fiesta ↗</div></a></article>
+<article><a href="recursos/vista-decoracion-2.png" target="_blank" rel="noopener"><img src="recursos/vista-decoracion-2.png" alt="Ampliar la muestra de Un cumple temático" loading="lazy"><div class="text">Un cumple temático ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="costura"><a href="#rubros">Todos los rubros ↑</a><h2>Costura y arreglos</h2><div class="cards">
+<article><a href="recursos/vista-costura-0.png" target="_blank" rel="noopener"><img src="recursos/vista-costura-0.png" alt="Ampliar la muestra de Ese jean que te gusta" loading="lazy"><div class="text">Ese jean que te gusta ↗</div></a></article>
+<article><a href="recursos/vista-costura-1.png" target="_blank" rel="noopener"><img src="recursos/vista-costura-1.png" alt="Ampliar la muestra de Arreglos de taller" loading="lazy"><div class="text">Arreglos de taller ↗</div></a></article>
+<article><a href="recursos/vista-costura-2.png" target="_blank" rel="noopener"><img src="recursos/vista-costura-2.png" alt="Ampliar la muestra de Vestidos a medida" loading="lazy"><div class="text">Vestidos a medida ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="indumentaria"><a href="#rubros">Todos los rubros ↑</a><h2>Ropa y accesorios</h2><div class="cards">
+<article><a href="recursos/vista-indumentaria-0.png" target="_blank" rel="noopener"><img src="recursos/vista-indumentaria-0.png" alt="Ampliar la muestra de Tu look de temporada" loading="lazy"><div class="text">Tu look de temporada ↗</div></a></article>
+<article><a href="recursos/vista-indumentaria-1.png" target="_blank" rel="noopener"><img src="recursos/vista-indumentaria-1.png" alt="Ampliar la muestra de Prendas y accesorios" loading="lazy"><div class="text">Prendas y accesorios ↗</div></a></article>
+<article><a href="recursos/vista-indumentaria-2.png" target="_blank" rel="noopener"><img src="recursos/vista-indumentaria-2.png" alt="Ampliar la muestra de Armá tu conjunto" loading="lazy"><div class="text">Armá tu conjunto ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="perfumeria"><a href="#rubros">Todos los rubros ↑</a><h2>Perfumería</h2><div class="cards">
+<article><a href="recursos/vista-perfumeria-0.png" target="_blank" rel="noopener"><img src="recursos/vista-perfumeria-0.png" alt="Ampliar la muestra de Encontrá tu fragancia" loading="lazy"><div class="text">Encontrá tu fragancia ↗</div></a></article>
+<article><a href="recursos/vista-perfumeria-1.png" target="_blank" rel="noopener"><img src="recursos/vista-perfumeria-1.png" alt="Ampliar la muestra de Familias de aromas" loading="lazy"><div class="text">Familias de aromas ↗</div></a></article>
+<article><a href="recursos/vista-perfumeria-2.png" target="_blank" rel="noopener"><img src="recursos/vista-perfumeria-2.png" alt="Ampliar la muestra de Perfume para regalar" loading="lazy"><div class="text">Perfume para regalar ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="cosmetica"><a href="#rubros">Todos los rubros ↑</a><h2>Cosmética</h2><div class="cards">
+<article><a href="recursos/vista-cosmetica-0.png" target="_blank" rel="noopener"><img src="recursos/vista-cosmetica-0.png" alt="Ampliar la muestra de Tu básico de todos los días" loading="lazy"><div class="text">Tu básico de todos los días ↗</div></a></article>
+<article><a href="recursos/vista-cosmetica-1.png" target="_blank" rel="noopener"><img src="recursos/vista-cosmetica-1.png" alt="Ampliar la muestra de Neceseres de color" loading="lazy"><div class="text">Neceseres de color ↗</div></a></article>
+<article><a href="recursos/vista-cosmetica-2.png" target="_blank" rel="noopener"><img src="recursos/vista-cosmetica-2.png" alt="Ampliar la muestra de Armá tu kit de viaje" loading="lazy"><div class="text">Armá tu kit de viaje ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="regalos"><a href="#rubros">Todos los rubros ↑</a><h2>Regalos personalizados</h2><div class="cards">
+<article><a href="recursos/vista-regalos-0.png" target="_blank" rel="noopener"><img src="recursos/vista-regalos-0.png" alt="Ampliar la muestra de Una caja con nombre" loading="lazy"><div class="text">Una caja con nombre ↗</div></a></article>
+<article><a href="recursos/vista-regalos-1.png" target="_blank" rel="noopener"><img src="recursos/vista-regalos-1.png" alt="Ampliar la muestra de Regalos por ocasión" loading="lazy"><div class="text">Regalos por ocasión ↗</div></a></article>
+<article><a href="recursos/vista-regalos-2.png" target="_blank" rel="noopener"><img src="recursos/vista-regalos-2.png" alt="Ampliar la muestra de Bienvenida a tu equipo" loading="lazy"><div class="text">Bienvenida a tu equipo ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="floristeria"><a href="#rubros">Todos los rubros ↑</a><h2>Floristería</h2><div class="cards">
+<article><a href="recursos/vista-floristeria-0.png" target="_blank" rel="noopener"><img src="recursos/vista-floristeria-0.png" alt="Ampliar la muestra de Flores para hoy" loading="lazy"><div class="text">Flores para hoy ↗</div></a></article>
+<article><a href="recursos/vista-floristeria-1.png" target="_blank" rel="noopener"><img src="recursos/vista-floristeria-1.png" alt="Ampliar la muestra de Ramos de estación" loading="lazy"><div class="text">Ramos de estación ↗</div></a></article>
+<article><a href="recursos/vista-floristeria-2.png" target="_blank" rel="noopener"><img src="recursos/vista-floristeria-2.png" alt="Ampliar la muestra de Flores para tu boda" loading="lazy"><div class="text">Flores para tu boda ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="tienda-mascotas"><a href="#rubros">Todos los rubros ↑</a><h2>Tienda de mascotas</h2><div class="cards">
+<article><a href="recursos/vista-tienda-mascotas-0.png" target="_blank" rel="noopener"><img src="recursos/vista-tienda-mascotas-0.png" alt="Ampliar la muestra de El pedido de tu mascota" loading="lazy"><div class="text">El pedido de tu mascota ↗</div></a></article>
+<article><a href="recursos/vista-tienda-mascotas-1.png" target="_blank" rel="noopener"><img src="recursos/vista-tienda-mascotas-1.png" alt="Ampliar la muestra de Paseo, juego y descanso" loading="lazy"><div class="text">Paseo, juego y descanso ↗</div></a></article>
+<article><a href="recursos/vista-tienda-mascotas-2.png" target="_blank" rel="noopener"><img src="recursos/vista-tienda-mascotas-2.png" alt="Ampliar la muestra de Llega un cachorro" loading="lazy"><div class="text">Llega un cachorro ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="calzado"><a href="#rubros">Todos los rubros ↑</a><h2>Venta de calzado</h2><div class="cards">
+<article><a href="recursos/vista-calzado-0.png" target="_blank" rel="noopener"><img src="recursos/vista-calzado-0.png" alt="Ampliar la muestra de Encontrá tu talle" loading="lazy"><div class="text">Encontrá tu talle ↗</div></a></article>
+<article><a href="recursos/vista-calzado-1.png" target="_blank" rel="noopener"><img src="recursos/vista-calzado-1.png" alt="Ampliar la muestra de Pares de temporada" loading="lazy"><div class="text">Pares de temporada ↗</div></a></article>
+<article><a href="recursos/vista-calzado-2.png" target="_blank" rel="noopener"><img src="recursos/vista-calzado-2.png" alt="Ampliar la muestra de Calzado para tu evento" loading="lazy"><div class="text">Calzado para tu evento ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="fotografia"><a href="#rubros">Todos los rubros ↑</a><h2>Fotografía</h2><div class="cards">
+<article><a href="recursos/vista-fotografia-0.png" target="_blank" rel="noopener"><img src="recursos/vista-fotografia-0.png" alt="Ampliar la muestra de Tu retrato profesional" loading="lazy"><div class="text">Tu retrato profesional ↗</div></a></article>
+<article><a href="recursos/vista-fotografia-1.png" target="_blank" rel="noopener"><img src="recursos/vista-fotografia-1.png" alt="Ampliar la muestra de Sesiones de autor" loading="lazy"><div class="text">Sesiones de autor ↗</div></a></article>
+<article><a href="recursos/vista-fotografia-2.png" target="_blank" rel="noopener"><img src="recursos/vista-fotografia-2.png" alt="Ampliar la muestra de La historia de tu boda" loading="lazy"><div class="text">La historia de tu boda ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="inmobiliarias"><a href="#rubros">Todos los rubros ↑</a><h2>Inmobiliarias</h2><div class="cards">
+<article><a href="recursos/vista-inmobiliarias-0.png" target="_blank" rel="noopener"><img src="recursos/vista-inmobiliarias-0.png" alt="Ampliar la muestra de Conocé tu próxima casa" loading="lazy"><div class="text">Conocé tu próxima casa ↗</div></a></article>
+<article><a href="recursos/vista-inmobiliarias-1.png" target="_blank" rel="noopener"><img src="recursos/vista-inmobiliarias-1.png" alt="Ampliar la muestra de Propiedades por tipo" loading="lazy"><div class="text">Propiedades por tipo ↗</div></a></article>
+<article><a href="recursos/vista-inmobiliarias-2.png" target="_blank" rel="noopener"><img src="recursos/vista-inmobiliarias-2.png" alt="Ampliar la muestra de Publicá tu propiedad" loading="lazy"><div class="text">Publicá tu propiedad ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="clases"><a href="#rubros">Todos los rubros ↑</a><h2>Profesores particulares</h2><div class="cards">
+<article><a href="recursos/vista-clases-0.png" target="_blank" rel="noopener"><img src="recursos/vista-clases-0.png" alt="Ampliar la muestra de Una clase de apoyo" loading="lazy"><div class="text">Una clase de apoyo ↗</div></a></article>
+<article><a href="recursos/vista-clases-1.png" target="_blank" rel="noopener"><img src="recursos/vista-clases-1.png" alt="Ampliar la muestra de Materias y niveles" loading="lazy"><div class="text">Materias y niveles ↗</div></a></article>
+<article><a href="recursos/vista-clases-2.png" target="_blank" rel="noopener"><img src="recursos/vista-clases-2.png" alt="Ampliar la muestra de Prepará tu próximo final" loading="lazy"><div class="text">Prepará tu próximo final ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="entrenadores"><a href="#rubros">Todos los rubros ↑</a><h2>Entrenadores personales</h2><div class="cards">
+<article><a href="recursos/vista-entrenadores-0.png" target="_blank" rel="noopener"><img src="recursos/vista-entrenadores-0.png" alt="Ampliar la muestra de Tu primera entrevista" loading="lazy"><div class="text">Tu primera entrevista ↗</div></a></article>
+<article><a href="recursos/vista-entrenadores-1.png" target="_blank" rel="noopener"><img src="recursos/vista-entrenadores-1.png" alt="Ampliar la muestra de Formas de entrenar" loading="lazy"><div class="text">Formas de entrenar ↗</div></a></article>
+<article><a href="recursos/vista-entrenadores-2.png" target="_blank" rel="noopener"><img src="recursos/vista-entrenadores-2.png" alt="Ampliar la muestra de Entrená con tu grupo" loading="lazy"><div class="text">Entrená con tu grupo ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="paseadores"><a href="#rubros">Todos los rubros ↑</a><h2>Paseadores de perros</h2><div class="cards">
+<article><a href="recursos/vista-paseadores-0.png" target="_blank" rel="noopener"><img src="recursos/vista-paseadores-0.png" alt="Ampliar la muestra de Un primer paseo" loading="lazy"><div class="text">Un primer paseo ↗</div></a></article>
+<article><a href="recursos/vista-paseadores-1.png" target="_blank" rel="noopener"><img src="recursos/vista-paseadores-1.png" alt="Ampliar la muestra de Paseos por el barrio" loading="lazy"><div class="text">Paseos por el barrio ↗</div></a></article>
+<article><a href="recursos/vista-paseadores-2.png" target="_blank" rel="noopener"><img src="recursos/vista-paseadores-2.png" alt="Ampliar la muestra de Una rutina semanal" loading="lazy"><div class="text">Una rutina semanal ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
+<section class="collection" id="eventos"><a href="#rubros">Todos los rubros ↑</a><h2>Organización de eventos</h2><div class="cards">
+<article><a href="recursos/vista-eventos-0.png" target="_blank" rel="noopener"><img src="recursos/vista-eventos-0.png" alt="Ampliar la muestra de Tu primera reunión" loading="lazy"><div class="text">Tu primera reunión ↗</div></a></article>
+<article><a href="recursos/vista-eventos-1.png" target="_blank" rel="noopener"><img src="recursos/vista-eventos-1.png" alt="Ampliar la muestra de Cada detalle cuenta" loading="lazy"><div class="text">Cada detalle cuenta ↗</div></a></article>
+<article><a href="recursos/vista-eventos-2.png" target="_blank" rel="noopener"><img src="recursos/vista-eventos-2.png" alt="Ampliar la muestra de Una fiesta de fin de año" loading="lazy"><div class="text">Una fiesta de fin de año ↗</div></a></article>
+</div><a class="primary" rel="noopener noreferrer" target="_blank" href="https://tuimagenstudios.com/hablemos/?texto=Hola%2C%20quiero%20solicitar%20acceso%20a%20TU-IA%20PRO.">Solicitar acceso PRO ↗</a></section>
 <section id="servicios">
 <div class="kicker">TUIMAGEN STUDIOS &nbsp; / &nbsp; SERVICIOS A MEDIDA</div>
 <h2>¿Querés que lo hagamos por vos?</h2>
@@ -55,5 +291,5 @@
 <p>Los servicios se cotizan por separado. El botón de WhatsApp de tu plantilla abre una conversación manual.</p>
 </section>
 </main>
-<footer>TU-IA · Tuimagenstudios &nbsp; / &nbsp; Tus cambios quedan en esta pestaña hasta que guardes el proyecto.</footer>
-</body></html>
+
+<footer>Tuimagenstudios · TU-IA PRO</footer></body></html>
