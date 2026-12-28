@@ -1,0 +1,170 @@
+.by-trade {display:inline-block;margin:12px 0;padding:8px 16px;color:var(--cyan);font-weight:650}
+.by-trade:hover {text-decoration:underline}
+#rubros {padding:40px 0 56px;border-top:1px solid var(--line)}
+#rubros h2+p {max-width:780px}
+.categories {display:flex;flex-wrap:wrap;gap:10px}
+.categories a {border:1px solid #00e0ff60;padding:10px 15px;border-radius:12px;background:#0d2144;font-weight:600}
+.categories a:hover,.categories a:focus-visible {background:var(--cyan);color:var(--bg)}
+.shelf {padding-top:30px}
+.shelf-title {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.shelf-title a {color:var(--cyan);white-space:nowrap;font-size:15px;padding:12px 0}
+.manual h4 {font:700 25px/1.12 Arial,sans-serif;letter-spacing:-.03em;margin:0 0 10px}
+@media(max-width:525px){
+  .categories {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .categories a {display:flex;align-items:center;font-size:15px;padding:10px}
+  .manual h4 {font-size:21px;overflow-wrap:anywhere}
+}
+.library {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:20px;
+}
+.manual {
+  background:linear-gradient(130deg,#10264b,#09142e);
+  border:1px solid var(--line);
+  padding:22px;
+  border-radius:18px;
+}
+.book {display:grid;grid-template-columns:34% 1fr;gap:22px;align-items:center}
+.book img {width:100%;height:auto;border-radius:4px 10px 10px 4px;box-shadow:0 10px 22px #0006}
+.book h4 {margin-top:0}
+.book p {font-size:16px;line-height:1.45}
+.book .btn {padding:11px 16px;margin-top:16px;font-size:16px}
+.manual details {margin-top:20px;border-top:1px solid var(--line)}
+.manual summary {display:flex;align-items:center;justify-content:space-between;padding-top:16px;cursor:pointer;color:var(--cyan);font-weight:600}
+.manual summary::-webkit-details-marker {display:none}
+.manual summary::after {content:"+";font:24px Arial}
+.manual details[open] summary::after {content:"−"}
+.manual summary:focus-visible {outline:2px solid var(--cyan)}
+.practice {padding-top:18px}
+.practice h4 {font-size:20px;margin-top:24px}
+.practice blockquote {user-select:all;background:#06122b}
+@media(max-width:980px){
+  .library {grid-template-columns:1fr}
+  .book {grid-template-columns:min(32%,165px) 1fr}
+}
+@media(max-width:525px){
+  .manual {padding:16px}
+  .book {gap:14px;align-items:start;grid-template-columns:30% 1fr}
+  .book .btn {padding:11px 10px;white-space:normal;text-align:center}
+}
+@media(max-width:360px){
+  .book h4 {font-size:21px}
+  .book .btn {font-size:15px}
+}
+:root {
+  --bg: #05091a;
+  --cyan: #00e0ff;
+  --text: #f2f8ff;
+  --muted: #b7c9e2;
+  --line: rgba(164,197,231,.2);
+  color-scheme: dark;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 75% 20%,#082647 0,transparent 42%),var(--bg);
+  color:var(--text);
+  font:17px/1.55 Manrope,system-ui,sans-serif;
+}
+a {color:inherit;text-decoration:none}
+a:focus-visible,video:focus-visible {outline:3px solid white;outline-offset:5px}
+header {border-bottom:1px solid var(--line);background:#040919dc}
+nav,main,footer {width:min(1120px,90%);margin:auto}
+nav,nav div,.brand,.resources,footer,.pro {display:flex;align-items:center;justify-content:space-between}
+nav {min-height:84px}
+.brand {gap:10px;font:700 23px Arial;letter-spacing:-1px}
+.brand b,em,.eyebrow,small,.card b,nav a:hover,.return:hover {color:var(--cyan)}
+nav div {gap:32px;font-size:16px;font-weight:600}
+.prolink {border:1px solid #00e0ff80;color:var(--cyan);padding:9px 18px;border-radius:10px}
+.prolink:hover {background:#00e0ff19}
+.hero {display:grid;grid-template-columns:52% 48%;position:relative;align-items:center}
+.copy {padding:56px 0;z-index:1}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {font-family:Arial,sans-serif;line-height:1.04;letter-spacing:-.05em}
+h1 {font-size:clamp(66px,7.8vw,108px);line-height:.96}
+em {font-style:normal;text-shadow:0 0 42px #00e0ff30}
+.eyebrow,small {font:600 13px/1.5 'JetBrains Mono',Consolas,monospace;letter-spacing:1px}
+.eyebrow {display:flex;align-items:center;gap:12px;margin-bottom:16px}
+i {width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.intro {font-size:clamp(18px,1.6vw,22px);max-width:530px;margin:22px 0 30px}
+p,footer {color:var(--muted)}
+.btn {display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:14px 24px;border-radius:10px;background:var(--cyan);color:#020512;font-weight:750;box-shadow:0 6px 30px #00e0ff21;white-space:nowrap}
+.btn span {font:26px/1 Arial}
+.btn:hover {background:#92f6ff}
+.art {
+  --center-x:46%;
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  isolation:isolate;
+}
+.art img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  /* El torso termina dentro del aro. El brazo y la notebook pasan por delante. */
+  mask-image:
+    radial-gradient(ellipse 50% 50% at var(--center-x) 50%, black calc(82% - 2px), transparent calc(82% - 1px)),
+    linear-gradient(black 0 74%, transparent 74%),
+    radial-gradient(ellipse 14% 14% at 91% 67%, black 99%, transparent 100%);
+}
+.orbit {
+  position:absolute;inset:50% auto auto var(--center-x);transform:translate(-50%,-50%);
+  width:82%;aspect-ratio:1;border:2px solid #00e0ffbd;border-radius:50%;
+  box-shadow:0 0 28px #00e0ff63,inset 0 0 48px #00e0ff55,0 0 0 22px #00e0ff0c,0 0 0 23px #00e0ff35;
+  background:radial-gradient(circle,#027b9c,#05456e 47%,#02142d);
+}
+#gratis {padding:46px 0 60px;border-top:1px solid var(--line)}
+h2 {font-size:clamp(34px,4vw,50px)}
+h2+p {margin:12px 0 24px}
+.grid {display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card,.pro,.resources {background:linear-gradient(120deg,#0d2144,#09142e);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card {display:flex;gap:20px}
+.card:hover {border-color:var(--cyan)}
+.tile {min-width:55px;height:55px;display:grid;place-items:center;background:#00e0ff14;border:1px solid #00e0ff50;color:var(--cyan);border-radius:14px;font:30px Arial}
+h3 {font-size:26px;margin:9px 0;letter-spacing:-.03em}
+.card p {margin-bottom:18px}
+.pro {padding:40px;gap:30px;border-color:#00e0ff55}
+.pro div {max-width:620px}
+footer {margin-top:50px;padding:25px 0;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap;font-size:15px}
+.lesson {max-width:850px}
+.return {display:inline-block;margin:26px 0}
+.lesson h1 {font-size:clamp(42px,6vw,72px)}
+video {width:100%;aspect-ratio:16/9;background:#071733;border-radius:14px;display:block}
+#sin-miedo {padding:32px 0;scroll-margin-top:12px}
+#sin-miedo video {margin:24px auto;background:#071733 url("recursos/ia-compu.png") center/contain no-repeat;object-fit:contain}
+#sin-miedo summary {cursor:pointer;color:var(--cyan);font-weight:700;padding:12px 0}
+#sin-miedo blockquote {margin:12px 0;user-select:all;overflow-wrap:anywhere}
+@media(max-width:700px) and (orientation:portrait){
+  #sin-miedo video {aspect-ratio:9/14;max-width:52vh;background-image:url("recursos/ia-celu.png")}
+}
+.resources {margin:20px 0 44px;gap:18px}
+article {padding:24px 0;border-bottom:1px solid var(--line)}
+blockquote {margin:14px 0 0;padding:14px 20px;border-left:3px solid var(--cyan);background:#0b1c39}
+@media(max-width:760px){
+  nav {min-height:70px}
+  .brand {font-size:17px;gap:4px}
+  .brand img {width:38px;height:38px}
+  nav div {gap:12px;font-size:14px}
+  .prolink {padding:7px}
+  .hero,.grid {grid-template-columns:1fr}
+  .copy {padding:36px 0 0}
+  .art {width:min(100%,400px);margin:14px auto 0}
+  .eyebrow {font-size:12px}
+  .pro,.resources {align-items:stretch;flex-direction:column}
+  .card,.resources,.pro {padding:20px;gap:14px}
+  .tile {min-width:39px;height:39px;font-size:23px}
+  h3 {font-size:23px}
+}
+@media(max-width:420px){
+  .brand span {max-width:83px;line-height:1}
+  .brand b {display:block}
+  nav div {gap:8px}
+  .card {display:block}
+  .tile {display:none}
+}
