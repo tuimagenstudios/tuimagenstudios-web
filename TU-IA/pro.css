@@ -75,3 +75,8 @@ section{padding:26px 0}
 .collection h2{margin-bottom:24px}
 #rubros{padding-top:0}
 #rubros h3{margin-top:24px;font-size:19px}
+[hidden]{display:none!important}
+.actions .primary{margin-top:0}
+.publish{margin-top:16px}
+.publish li{margin:8px 0;font-size:14px}
+footer a{text-decoration:underline}

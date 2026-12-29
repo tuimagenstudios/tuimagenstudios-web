@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const approved = JSON.parse(readFileSync(new URL('./tu-ia-approved.json', import.meta.url), 'utf8'));
-const allowed = /^TU-IA\/(?:[a-z0-9-]+\.html|aula\.css|pro\.css|acceso\.(?:css|js)|recursos\/[a-z0-9-]+\.(?:png|pdf|mp4|vtt))$/;
+const allowed = /^TU-IA\/(?:[a-z0-9-]+\.html|aula\.css|pro\.css|editor\.js|acceso\.(?:css|js)|recursos\/[a-z0-9-]+\.(?:png|pdf|mp4|vtt))$/;
 
 // Only reviewed files belong in the public classroom. Never refresh hashes at build time.
 export function checkInventory(files) {
@@ -24,10 +24,13 @@ export function classroomFile(file, bytes) {
   if (digest !== approved[file]) throw new Error('TU-IA integrity check failed: ' + file);
   if (!file.endsWith('.html')) return content;
 
-  if (file === 'TU-IA/acceso.html') {
-    const sri = 'sha256-' + Buffer.from(approved['TU-IA/acceso.js'], 'hex').toString('base64');
+  // Only these two pages run a script; each carries its own CSP pinned to that exact file.
+  // The editor also lists 'self': older Safari and Firefox ignore hashes for external files.
+  const script = { 'TU-IA/acceso.html': 'TU-IA/acceso.js', 'TU-IA/editor.html': 'TU-IA/editor.js' }[file];
+  if (script) {
+    const sri = 'sha256-' + Buffer.from(approved[script], 'hex').toString('base64');
     if (!content.includes('integrity="' + sri + '"') || !content.includes("script-src '" + sri + "'")) {
-      throw new Error('Invalid TU-IA login script pin');
+      throw new Error('Invalid TU-IA script pin: ' + file);
     }
     return content;
   }

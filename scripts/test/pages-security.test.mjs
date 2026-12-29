@@ -80,6 +80,16 @@ test('pages with analytics initialize local consent before other scripts and per
         assert.equal((html.match(/<script/gi) || []).length, 1);
         assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
         assert.doesNotMatch(js.toString(), /sb_secret_|Un corte a tu ritmo|function illustration\(/);
+      } else if (path.basename(file) === 'editor.html') {
+        const js = readFileSync(path.join(output, 'TU-IA/editor.js'), 'utf8');
+        const sha = text => 'sha256-' + crypto.createHash('sha256').update(text).digest('base64');
+        const injected = js.match(/const pageCSS=`([\s\S]*?)`;/)[1].replace('*{box-sizing:border-box}body{margin:0}', '');
+        assert.ok(policy.split('; ').includes("connect-src 'none'"));
+        assert.ok(policy.split('; ').includes("script-src '" + sha(js) + "' 'self'"));
+        assert.ok(policy.split('; ').includes("style-src 'self' '" + sha(injected) + "'"));
+        assert.ok(html.includes('integrity="' + sha(js) + '"'));
+        assert.equal((html.match(/<script/gi) || []).length, 1);
+        assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
       } else {
         assert.ok(policy.split('; ').includes("connect-src 'none'"));
         assert.ok(policy.split('; ').includes("script-src 'none'"));
@@ -101,7 +111,7 @@ test('pages with analytics initialize local consent before other scripts and per
   for (const asset of ['assets/ads-measurement.js', 'assets/ads-measurement.css']) assert.ok(existsSync(path.join(output, asset)), asset);
 });
 
-test('TU-IA serves only static previews, never the private editor', () => {
+test('TU-IA gallery is static and every card opens a real model of the editor', () => {
   requireBuild();
   const aula = path.join(output, 'TU-IA');
   const html = readFileSync(path.join(aula, 'pro.html'), 'utf8');
@@ -110,4 +120,13 @@ test('TU-IA serves only static previews, never the private editor', () => {
   const links = [...html.matchAll(/<img src="(recursos\/vista-[a-z0-9-]+\.png)"/g)].map(m => m[1]);
   assert.equal(new Set(links).size, 126);
   for (const link of links) assert.ok(existsSync(path.join(aula, link)));
+  const editor = readFileSync(path.join(aula, 'editor.js'), 'utf8');
+  const catalog = JSON.parse(editor.match(/const catalog=(\{[\s\S]*?\}\});/)[1]);
+  const cards = [...html.matchAll(/<article><a href="editor\.html#([a-z-]+)-([0-2])"><img src="recursos\/vista-([a-z0-9-]+)\.png"/g)];
+  assert.equal(cards.length, 126);
+  assert.equal(new Set(cards.map(([, id, k]) => id + '-' + k)).size, 126);
+  for (const [, id, k, image] of cards) {
+    assert.ok(Object.hasOwn(catalog, id), id);
+    assert.equal(image, id + '-' + k);
+  }
 });
