@@ -169,3 +169,4 @@ blockquote {margin:14px 0 0;padding:14px 20px;border-left:3px solid var(--cyan);
   .card {display:block}
   .tile {display:none}
 }
+.firma{margin-right:6px;width:24px;height:24px;display:inline-block;vertical-align:middle;border-radius:6px}
