@@ -361,7 +361,8 @@ const partes={menu:'s.ir',list:'s.h2'};
 let state,dirty=false,timer,reading=false,slot='p0';
 const nuevo=(id,k)=>({...ejemplo(id,k),color:0,fotos:{}});
 const estilo=s=>{const e=modelo(s.id,s.k);return s.color?{...e,col:modelo(collections[s.color][1],0).col}:e};
-const FOTO=/recursos\/foto-[a-z0-9]+\.webp/g;
+// Solo las fotos de las etiquetas: un texto escrito por la persona llega escapado y nunca coincide.
+const FOTO=/(<img src=")(recursos\/foto-[a-z0-9]+\.webp)/g;
 const fotosDe=id=>Object.fromEntries(Object.entries(FOTOS[id]).map(([t,l])=>[t,l.map(([u,a,p])=>({u:'recursos/foto-'+u+'.webp',a,p}))]));
 const usado=key=>!partes[key]||HOJAS[modelo(state.id,state.k).hoja].toString().includes(partes[key]);
 function node(tag,cls,content){
@@ -389,7 +390,8 @@ marco.style.cssText='overflow:hidden;position:relative';
 lienzo.style.cssText='transform-origin:0 0;position:absolute;left:0;top:0';
 marco.append(lienzo);raiz.append(style,marco);
 function medir(){
- const ancho=$('preview').classList.contains('phone')?390:1366,escala=$('preview').clientWidth/ancho;
+ // raiz.host es la vista previa, también cuando el aviso de marco ajeno ya la sacó de la página.
+ const ancho=raiz.host.classList.contains('phone')?390:1366,escala=raiz.host.clientWidth/ancho;
  lienzo.style.width=ancho+'px';lienzo.style.transform='scale('+escala+')';
  marco.style.height=Math.ceil(lienzo.offsetHeight*escala)+'px';
 }
@@ -504,10 +506,10 @@ $('download').onclick=async()=>{
  reading=true;notice('Preparando tu web…');
  try{
   const e=estilo(state),cuerpo=armar(state,e,fotosDe(state.id),'archivo'),fotos={};
-  await Promise.all([...new Set(cuerpo.match(FOTO))].map(async u=>{fotos[u]=await enTexto(await (await traer(u)).blob())}));
+  await Promise.all([...new Set(Array.from(cuerpo.matchAll(FOTO),m=>m[2]))].map(async u=>{fotos[u]=await enTexto(await (await traer(u)).blob())}));
   const caras=(await Promise.all([e.letra,e.texto].map(async n=>(await Promise.all((await letra(n)).map(async([peso,datos])=>
    "@font-face{font-family:'"+n+"';font-weight:"+peso+";font-display:swap;src:url("+await enTexto(new Blob([datos],{type:'font/woff2'}))+") format('woff2')}"))).join('')))).join('');
-  const html='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>'+esc(state.name+' · '+state.sector)+'</title><meta name="description" content="'+esc(state.intro)+'"><style>'+caras+'html{scroll-behavior:smooth}body{margin:0}'+pageCSS+'</style></head><body>'+cuerpo.replace(FOTO,u=>fotos[u])+'</body></html>';
+  const html='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>'+esc(state.name+' · '+state.sector)+'</title><meta name="description" content="'+esc(state.intro)+'"><style>'+caras+'html{scroll-behavior:smooth}body{margin:0}'+pageCSS+'</style></head><body>'+cuerpo.replace(FOTO,(_,etiqueta,u)=>etiqueta+fotos[u])+'</body></html>';
   download(new Blob([html],{type:'text/html;charset=utf-8'}),'index.html');
   notice('Descarga lista. Abrí el archivo index.html y probá el botón de WhatsApp.');
  }catch{notice('No se pudo preparar la descarga. Revisá tu conexión y probá otra vez.')}
@@ -549,8 +551,8 @@ $('project').onchange=async()=>{
   }
   for(const [id,data] of Object.entries(src.version===2?src.fotos||{}:src.photo?{p0:src.photo}:{})){
    if(!/^(?:p[0-4]|o[0-2])$/.test(id)||typeof data!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(data))throw Error();
-   await imageData(new Blob([Uint8Array.from(atob(data.split(',')[1]),c=>c.charCodeAt(0))],{type:'image/jpeg'}));
-   model.fotos[id]=data;
+   // Se vuelve a codificar como una foto subida: sin metadatos, GPS ni nada agregado al final.
+   model.fotos[id]=await imageData(new Blob([Uint8Array.from(atob(data.split(',')[1]),c=>c.charCodeAt(0))],{type:'image/jpeg'}));
   }
   $('trade').value=src.id;gallery();begin(model);
  }catch{notice('Archivo inválido. Elegí un proyecto JSON guardado desde este editor.')}
@@ -559,6 +561,14 @@ $('project').onchange=async()=>{
 // #rubro elige el rubro; #rubro-0, -1 o -2 abre directo ese modelo.
 const [,trade,model]=location.hash.match(/^#([a-z-]+?)(?:-([0-2]))?$/)||[];
 const known=Object.hasOwn(catalog,trade||'');
-if(known)$('trade').value=trade;
-gallery();
-if(known&&model)begin(nuevo(trade,Number(model)));
+// Dentro del marco de otra página no se usa. La CSP en una etiqueta meta no puede impedir el marco: es solo una mitigación.
+if(window.top!==window.self){
+ const aviso=node('section'),enlace=node('a','','Abrir el editor en una ventana completa ↗');
+ enlace.href='https://tuimagenstudios.com/TU-IA/editor.html';enlace.target='_blank';enlace.rel='noopener noreferrer';
+ aviso.append(node('h1','','Abrí el editor en su propia página'),node('p','','Por tu seguridad, el editor no funciona dentro de otra página.'),enlace);
+ document.querySelector('main').replaceChildren(aviso);
+}else{
+ if(known)$('trade').value=trade;
+ gallery();
+ if(known&&model)begin(nuevo(trade,Number(model)));
+}
