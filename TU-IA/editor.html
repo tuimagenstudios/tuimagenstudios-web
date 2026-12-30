@@ -2,15 +2,15 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OOtGUHCw6/kP1NstXpV60aWeO4wJr+46wJ1TjrSTPPc=' 'self'; style-src 'self' 'sha256-EP7woaX2haFgGZU+slAG9d6OhlvZUlpg5Xl6HPtqBxQ='; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dGpYg9vL2rVWCI8jzb9ATyTQSrWhTiWC4TkUwMeRcUA=' 'self'; style-src 'self' 'sha256-FVPS8ldQ5tFJNmrG6APkNmikBSxZ7vHQdE2E44zdO18='; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Creá tu web gratis · TU-IA</title>
-<meta name="description" content="Cambiá los textos, sumá tu foto y descargá tu página con contacto por WhatsApp. Gratis y sin registrarte.">
+<meta name="description" content="Cambiá los textos, sumá tus fotos y descargá tu página con contacto por WhatsApp. Gratis y sin registrarte.">
 <link rel="canonical" href="https://tuimagenstudios.com/TU-IA/editor.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Creá tu web gratis · TU-IA">
-<meta property="og:description" content="Cambiá los textos, sumá tu foto y descargá tu página con contacto por WhatsApp. Gratis y sin registrarte.">
+<meta property="og:description" content="Cambiá los textos, sumá tus fotos y descargá tu página con contacto por WhatsApp. Gratis y sin registrarte.">
 <meta property="og:url" content="https://tuimagenstudios.com/TU-IA/editor.html">
 <meta property="og:image" content="https://tuimagenstudios.com/TU-IA/recursos/tarjeta-compartir.png">
 <meta property="og:image:width" content="1200">
@@ -18,16 +18,15 @@
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="recursos/logo.png">
-<link rel="stylesheet" href="pro.css?v=4">
-<script defer src="editor.js?v=1" integrity="sha256-OOtGUHCw6/kP1NstXpV60aWeO4wJr+46wJ1TjrSTPPc="></script>
+<link rel="stylesheet" href="pro.css?v=5">
+<script defer src="editor.js?v=2" integrity="sha256-dGpYg9vL2rVWCI8jzb9ATyTQSrWhTiWC4TkUwMeRcUA="></script>
 </head>
 <body>
 <header><nav><a href="index.html"><img width="44" height="44" alt="" src="recursos/logo.png">TU-IA</a><a href="pro.html">Ver los modelos</a><a href="web.html">Ver la clase</a><a href="#servicios">Servicios del estudio</a></nav></header>
 <main>
 <section id="gallery">
-<div class="kicker">TALLER DE DISEÑO &nbsp; / &nbsp; 01 &nbsp; ELEGÍ</div>
 <h1>Tu negocio, en una página<span>.</span></h1>
-<p>Elegí un diseño, cambiale los textos y sumá tu foto. Los nombres y las propuestas son ejemplos.</p>
+<p>Elegí un diseño, cambiale los textos y sumá tus fotos. Los nombres y las propuestas son ejemplos.</p>
 <div class="tools"><label>Buscá tu rubro<select id="trade"></select></label>
 <button id="open">Abrir proyecto guardado</button></div>
 <div class="cards" id="cards"></div>
@@ -36,14 +35,15 @@
 <button id="back">← Volver a los modelos</button>
 <div class="work">
 <div class="fields">
-<div class="kicker">02 &nbsp; PERSONALIZÁ</div>
 <h2 id="editing">Tu contenido</h2>
 <a class="jump" href="#view">Ir a la vista previa ↓</a>
 <p id="guide"></p>
 <div id="inputs"></div>
-<label>Combinación de colores<select id="color"><option>Terracota y lino</option><option>Lima y tinta</option><option>Rosa y ciruela</option><option>Mar y espuma</option><option>Ocre y bosque</option><option>Lavanda y noche</option></select></label>
-<label>Foto propia · JPG, PNG o WebP hasta 5 MB<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
-<button id="remove" hidden>Quitar foto</button>
+<label>Combinación de colores<select id="color"></select></label>
+<h3>Fotos</h3>
+<p class="ayuda">Tocá una para poner la tuya, acá o en la vista previa. JPG, PNG o WebP de hasta 10 MB.</p>
+<div id="fotos"></div>
+<input type="file" id="photo" hidden accept="image/jpeg,image/png,image/webp">
 <details><summary>¿Qué le pido a la IA?</summary><p id="prompt"></p></details>
 </div>
 <div class="result" id="view">
@@ -75,5 +75,5 @@
 <p>Los servicios se cotizan por separado. El botón de WhatsApp de tu plantilla abre una conversación manual.</p>
 </section>
 </main>
-<footer><p>© 2026 Derechos reservados · <img class="firma" src="recursos/logo.png" alt="" width="24" height="24"><a href="https://tuimagenstudios.com/">TuimagenStudios</a> · COFREP · <a href="/privacidad.html">Privacidad</a></p><p>Tus cambios quedan en esta pestaña hasta que guardes el proyecto.</p></footer>
+<footer><p>© 2026 Derechos reservados · <img class="firma" src="recursos/logo.png" alt="" width="24" height="24"><a href="https://tuimagenstudios.com/">TuimagenStudios</a> · COFREP · <a href="/privacidad.html">Privacidad</a> · <a href="creditos.html">Fotos y letras</a></p><p>Tus cambios quedan en esta pestaña hasta que guardes el proyecto.</p></footer>
 </body></html>

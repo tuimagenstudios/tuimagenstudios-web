@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const approved = JSON.parse(readFileSync(new URL('./tu-ia-approved.json', import.meta.url), 'utf8'));
-const allowed = /^TU-IA\/(?:[a-z0-9-]+\.html|aula\.css|pro\.css|editor\.js|acceso\.(?:css|js)|recursos\/[a-z0-9-]+\.(?:png|pdf|mp4|vtt))$/;
+const allowed = /^TU-IA\/(?:[a-z0-9-]+\.html|aula\.css|pro\.css|editor\.js|acceso\.(?:css|js)|recursos\/[a-z0-9-]+\.(?:png|webp|woff2|pdf|mp4|vtt))$/;
 
 // Only reviewed files belong in the public classroom. Never refresh hashes at build time.
 export function checkInventory(files) {
