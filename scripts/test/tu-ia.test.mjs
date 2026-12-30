@@ -6,7 +6,7 @@ import { checkInventory, classroomFile } from '../tu-ia.mjs';
 const files = Object.keys(JSON.parse(readFileSync(new URL('../tu-ia-approved.json', import.meta.url))));
 test('Classroom rejects extra files, case variants and missing materials', () => {
   checkInventory(files);
-  for (const extra of ['TU-IA/recursos/otra.pdf', 'TU-IA/otro.html', 'tu-ia/otro.png', 'TU-IA/otro.zip']) {
+  for (const extra of ['TU-IA/recursos/otra.pdf', 'TU-IA/otro.html', 'TU-IA/acceso.html', 'TU-IA/acceso.js','tu-ia/otro.png', 'TU-IA/otro.zip']) {
     assert.throws(() => checkInventory([...files, extra]), /Unapproved/);
   }
   assert.throws(() => checkInventory(files.slice(1)), /Missing/);
